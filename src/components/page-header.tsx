@@ -17,7 +17,7 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "grid animate-rise grid-cols-[minmax(0,1fr)_auto] items-end gap-4 sm:flex sm:flex-wrap sm:justify-between",
+        "flex animate-rise flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4",
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function PageHeader({
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-1 truncate text-2xl font-bold sm:text-3xl">{title}</h1>
+        <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{title}</h1>
         {description && (
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p>
         )}

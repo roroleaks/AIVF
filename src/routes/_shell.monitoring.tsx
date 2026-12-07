@@ -1,11 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { FlaskConical, Plus, Users } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  FlaskConical,
+  LayoutGrid,
+  LineChart,
+  Plus,
+  Syringe,
+} from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { MoreActions } from "@/components/layout/more-actions";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
 import { GuidelineRecommendationsPanel } from "@/components/engine/guideline-panel";
 import { derivePopulationTags } from "@/lib/engine/guideline-context";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
@@ -198,76 +208,44 @@ function MonitoringPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 5 of 8 · Stimulation Monitoring"
-        title="5. Monitoring & Mid-Cycle Dose Adjustment"
-        description="Stage 5 of the clinical workflow: Organises longitudinal follicular tracking and hormone kinetics from Day 1 to pre-trigger, evaluating Day 5/6 titration rules under ESHRE 2025 Rec 43."
-        actions={<MonitoringActions result={result} />}
+        eyebrow="Stage 5 of 8"
+        title="Monitoring"
+        description="Follicle growth and hormone results across stimulation visits."
+        actions={
+          <>
+            <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
+            <Button size="sm" onClick={() => setEditing({ day: nextDay })}>
+              <Plus className="size-4" /> Add visit (day {nextDay})
+            </Button>
+            <MoreActions>
+              <MonitoringActions result={result} />
+              {(
+                [
+                  ["off", "Test data: off"],
+                  ["poor", "Test data: poor responder"],
+                  ["hyper", "Test data: hyper-response"],
+                ] as const
+              ).map(([id, label]) => (
+                <Button
+                  key={id}
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setSimulation(id);
+                    setEditing(null);
+                  }}
+                >
+                  <FlaskConical className="size-4" />
+                  {label}
+                  {simulation === id ? " ✓" : ""}
+                </Button>
+              ))}
+            </MoreActions>
+          </>
+        }
       />
 
       <WorkflowStepper currentStage={5} className="my-4" />
-
-      <ClinicalSafetyBanner />
-      <EvidencePendingGate id="dose-adjustment" />
-
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Monitoring Engine v{MONITORING_ENGINE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Adjustment Engine v{DOSE_ADJUSTMENT_ENGINE_VERSION} — locked
-        </Badge>
-        <Button size="sm" className="rounded-xl" onClick={() => setEditing({ day: nextDay })}>
-          <Plus className="size-4" /> Add visit (day {nextDay})
-        </Button>
-        <span className="ml-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-          <FlaskConical className="size-3.5" /> Regression dataset
-        </span>
-        {(
-          [
-            ["off", "Off"],
-            ["poor", "Poor responder"],
-            ["hyper", "Hyper-response"],
-          ] as const
-        ).map(([id, label]) => (
-          <Button
-            key={id}
-            size="sm"
-            variant={simulation === id ? "default" : "outline"}
-            className="rounded-xl"
-            onClick={() => {
-              setSimulation(id);
-              setEditing(null);
-            }}
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
 
       {simulation !== "off" && (
         <div className="animate-rise rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3">
@@ -278,114 +256,129 @@ function MonitoringPage() {
         </div>
       )}
 
-      <div className="grid gap-5">
-        <MonitoringContextCard result={result} />
-
-        <StimulationTimeline
-          result={result}
-          maxDay={maxDay}
-          activeDay={editing?.day ?? null}
-          onSelectDay={(day) => {
-            const visit = visits.find((v) => v.day === day);
-            setEditing(visit ? { day, id: visit.id } : { day });
-          }}
-        />
-
-        {editing && (
-          <VisitForm
-            key={`${editing.day}-${editing.id ?? "new"}`}
-            day={editing.day}
-            existing={existing}
-            onCancel={() => setEditing(null)}
-            onSave={(visit) => {
-              save({
-                ...visit,
-                id: existing?.id ?? newVisitId(),
-                recordedAt: new Date().toISOString(),
-              });
-              setEditing(null);
-            }}
-          />
-        )}
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <MonitoringStatusCard result={result} />
-          <MonitoringAlertsCard result={result} />
-        </div>
-
-        <MonitoringCharts result={result} />
-
-        <VisitCards
-          result={result}
-          onEdit={startEdit}
-          onDelete={(id) => {
-            remove(id);
+      {editing && (
+        <VisitForm
+          key={`${editing.day}-${editing.id ?? "new"}`}
+          day={editing.day}
+          existing={existing}
+          onCancel={() => setEditing(null)}
+          onSave={(visit) => {
+            save({
+              ...visit,
+              id: existing?.id ?? newVisitId(),
+              recordedAt: new Date().toISOString(),
+            });
             setEditing(null);
           }}
         />
+      )}
 
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <VisitCompletenessCard result={result} />
-          <MonitoringValidationCard result={result} />
-        </div>
-
-        <FollicleTrajectoryCard result={result} />
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <ResponseDescriptorsCard result={result} />
-          <ExpectedVsObservedCard result={result} />
-        </div>
-
-        <DoseTimelineCard result={result} />
-        <DoseAdjustmentCard evaluation={doseEvaluation} />
-
-        <GuidelineRecommendationsPanel
-          module="dose-adjustment"
-          populations={guidelinePopulations}
-        />
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <DoseDecisionCard
-            evaluation={doseEvaluation}
-            onRecord={({ newDose, reason, decision, note }) => {
-              recordDoseEvent({
-                stimulationDay: doseEvaluation.stimulationDay,
-                previousDose: doseEvaluation.currentDose,
-                newDose,
-                medication: doseEvaluation.currentMedication,
-                reason,
-                origin: "PHYSICIAN-ENTERED",
-                evidenceRuleId: doseEvaluation.firedRule?.ruleId ?? null,
-                evidenceDerivedDose: doseEvaluation.proposedDose,
-                evidenceVersion: doseEvaluation.firedRule?.version ?? "Not loaded",
-                physicianDecision: decision,
-                physicianNote: note,
-                engineVersion: DOSE_ADJUSTMENT_ENGINE_VERSION,
-              });
-              logAudit({
-                user: "Clinician (local session)",
-                patient: source.name,
-                moduleId: "dose-adjustment",
-                moduleName: "Dynamic Monitoring & Dose Adjustment",
-                action: "physician-decision",
-                version: DOSE_ADJUSTMENT_ENGINE_VERSION,
-                detail: `Physician dose decision (${decision}) recorded — PHYSICIAN-ENTERED`,
-              });
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "visits", label: "Visits", icon: CalendarDays, badge: visits.length },
+          { id: "trends", label: "Charts & trends", icon: LineChart },
+          { id: "dose", label: "Dose", icon: Syringe },
+          { id: "evidence", label: "Evidence", icon: BookOpen },
+        ]}
+      >
+        <TabPanel id="overview">
+          <ClinicalSafetyBanner />
+          <StimulationTimeline
+            result={result}
+            maxDay={maxDay}
+            activeDay={editing?.day ?? null}
+            onSelectDay={(day) => {
+              const visit = visits.find((v) => v.day === day);
+              setEditing(visit ? { day, id: visit.id } : { day });
             }}
           />
-          <DoseAuditCard events={doseEvents} onDelete={removeDoseEvent} />
-        </div>
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <MonitoringStatusCard result={result} />
+            <MonitoringAlertsCard result={result} />
+          </div>
+          <MonitoringSummaryCard result={result} />
+        </TabPanel>
 
-        <CycleComparisonCard result={result} />
+        <TabPanel id="visits">
+          <VisitCards
+            result={result}
+            onEdit={startEdit}
+            onDelete={(id) => {
+              remove(id);
+              setEditing(null);
+            }}
+          />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <VisitCompletenessCard result={result} />
+            <MonitoringValidationCard result={result} />
+          </div>
+        </TabPanel>
 
-        <MonitoringTrendsCard result={result} />
-        <MonitoringSummaryCard result={result} />
+        <TabPanel id="trends">
+          <MonitoringCharts result={result} />
+          <FollicleTrajectoryCard result={result} />
+          <MonitoringTrendsCard result={result} />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <ResponseDescriptorsCard result={result} />
+            <ExpectedVsObservedCard result={result} />
+          </div>
+          <CycleComparisonCard result={result} />
+        </TabPanel>
 
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <MonitoringEvidenceCard ids={result.evidenceSource} />
-          <MonitoringIntegrationCard />
-        </div>
-      </div>
+        <TabPanel id="dose">
+          <EvidencePendingGate id="dose-adjustment" />
+          <DoseTimelineCard result={result} />
+          <DoseAdjustmentCard evaluation={doseEvaluation} />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <DoseDecisionCard
+              evaluation={doseEvaluation}
+              onRecord={({ newDose, reason, decision, note }) => {
+                recordDoseEvent({
+                  stimulationDay: doseEvaluation.stimulationDay,
+                  previousDose: doseEvaluation.currentDose,
+                  newDose,
+                  medication: doseEvaluation.currentMedication,
+                  reason,
+                  origin: "PHYSICIAN-ENTERED",
+                  evidenceRuleId: doseEvaluation.firedRule?.ruleId ?? null,
+                  evidenceDerivedDose: doseEvaluation.proposedDose,
+                  evidenceVersion: doseEvaluation.firedRule?.version ?? "Not loaded",
+                  physicianDecision: decision,
+                  physicianNote: note,
+                  engineVersion: DOSE_ADJUSTMENT_ENGINE_VERSION,
+                });
+                logAudit({
+                  user: "Clinician (local session)",
+                  patient: source.name,
+                  moduleId: "dose-adjustment",
+                  moduleName: "Dynamic Monitoring & Dose Adjustment",
+                  action: "physician-decision",
+                  version: DOSE_ADJUSTMENT_ENGINE_VERSION,
+                  detail: `Physician dose decision (${decision}) recorded — PHYSICIAN-ENTERED`,
+                });
+              }}
+            />
+            <DoseAuditCard events={doseEvents} onDelete={removeDoseEvent} />
+          </div>
+        </TabPanel>
+
+        <TabPanel id="evidence">
+          <MonitoringContextCard result={result} />
+          <GuidelineRecommendationsPanel
+            module="dose-adjustment"
+            populations={guidelinePopulations}
+          />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <MonitoringEvidenceCard ids={result.evidenceSource} />
+            <MonitoringIntegrationCard />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Monitoring Engine v{MONITORING_ENGINE_VERSION} · Adjustment Engine v
+            {DOSE_ADJUSTMENT_ENGINE_VERSION} — locked
+          </p>
+        </TabPanel>
+      </PageTabs>
     </>
   );
 }

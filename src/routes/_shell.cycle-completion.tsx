@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Snowflake, Timer, Users } from "lucide-react";
+import { BookOpen, LayoutGrid, LineChart, Snowflake, Timer } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { MoreActions } from "@/components/layout/more-actions";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
 import { WorkflowStepper } from "@/components/workflow-stepper";
 import { GuidelineRecommendationsPanel } from "@/components/engine/guideline-panel";
 import { derivePopulationTags } from "@/lib/engine/guideline-context";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
 import { buildPhenotype } from "@/lib/engine/phenotype";
@@ -156,97 +157,68 @@ function CycleCompletionPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 7 of 8 · Cycle Completion & Safety"
-        title="7. Cycle Completion & OHSS Safety"
-        description="Stage 7 of the clinical workflow: Integrates monitoring, hormone kinetics, ASRM/ESHRE OHSS risk stratification, and embryo transfer disposition (Fresh Transfer vs. Elective Freeze-All)."
-        actions={<CycleCompletionActions result={result} />}
+        eyebrow="Stage 7 of 8"
+        title="Cycle completion & safety"
+        description="OHSS risk, trigger and freeze-all status, and what is still outstanding."
+        actions={
+          <>
+            <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
+            <MoreActions>
+              <CycleCompletionActions result={result} />
+            </MoreActions>
+          </>
+        }
       />
 
       <WorkflowStepper currentStage={7} className="my-4" />
 
-      <ClinicalSafetyBanner />
-      <div className="grid gap-4 xl:grid-cols-2">
-        <EvidencePendingGate id="trigger-strategy" />
-        <EvidencePendingGate id="freeze-all" />
-      </div>
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "trigger", label: "Trigger & freeze-all", icon: Timer },
+          { id: "timeline", label: "Timeline & charts", icon: LineChart },
+          { id: "evidence", label: "Evidence", icon: BookOpen },
+        ]}
+      >
+        <TabPanel id="overview">
+          <ClinicalSafetyBanner />
+          <SafetyDashboard result={result} />
+          <OhssPanelCard result={result} />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <CycleAlertsCard result={result} />
+            <OutstandingCard result={result} />
+          </div>
+          <CycleSummaryCard result={result} />
+        </TabPanel>
 
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
+        <TabPanel id="trigger">
+          <div className="grid gap-4 xl:grid-cols-2">
+            <EvidencePendingGate id="trigger-strategy" />
+            <EvidencePendingGate id="freeze-all" />
+          </div>
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <AssessmentPanel data={result.trigger} icon={Timer} />
+            <AssessmentPanel data={result.freezeAll} icon={Snowflake} />
+          </div>
+        </TabPanel>
 
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Cycle Completion Engine v{CYCLE_COMPLETION_VERSION}
-        </Badge>
-        <Badge
-          variant="outline"
-          className="rounded-full border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-        >
-          Trigger algorithm active (ESHRE 2025)
-        </Badge>
-        <Badge
-          variant="outline"
-          className="rounded-full border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-        >
-          OHSS risk stratification active (ASRM 2016)
-        </Badge>
-        <Badge
-          variant="outline"
-          className="rounded-full border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-        >
-          Freeze-all algorithm active (ESHRE 2025)
-        </Badge>
-      </div>
+        <TabPanel id="timeline">
+          <CycleContextCard result={result} />
+          <CycleTimeline result={result} />
+          <CycleCharts result={result} />
+        </TabPanel>
 
-      <div className="grid gap-5">
-        <SafetyDashboard result={result} />
-        <CycleContextCard result={result} />
-        <CycleTimeline result={result} />
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <AssessmentPanel data={result.trigger} icon={Timer} />
-          <AssessmentPanel data={result.freezeAll} icon={Snowflake} />
-        </div>
-
-        <OhssPanelCard result={result} />
-
-        <GuidelineRecommendationsPanel module="ohss-risk" populations={guidelinePopulations} />
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <CycleAlertsCard result={result} />
-          <OutstandingCard result={result} />
-        </div>
-
-        <CycleCharts result={result} />
-
-        <CycleSummaryCard result={result} />
-
-        <div className="grid items-start gap-5 xl:grid-cols-2">
-          <CycleEvidenceCard ids={result.evidenceSource} />
-          <CycleIntegrationCard />
-        </div>
-      </div>
+        <TabPanel id="evidence">
+          <GuidelineRecommendationsPanel module="ohss-risk" populations={guidelinePopulations} />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <CycleEvidenceCard ids={result.evidenceSource} />
+            <CycleIntegrationCard />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Cycle Completion Engine v{CYCLE_COMPLETION_VERSION}
+          </p>
+        </TabPanel>
+      </PageTabs>
     </>
   );
 }

@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Brain, CircleDashed, Database, Lock, Users } from "lucide-react";
+import {
+  Activity,
+  BookOpen,
+  Brain,
+  CircleDashed,
+  ClipboardList,
+  Database,
+  LayoutGrid,
+  Lock,
+} from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
 import { WorkflowStepper } from "@/components/workflow-stepper";
 import { SectionCard } from "@/components/section-card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { knowledgeModules } from "@/lib/clinical/knowledge-model";
 import { buildClinicalDataset, moduleReadiness } from "@/lib/clinical/data-mapping";
@@ -119,65 +129,41 @@ function PhenotypeDashboard() {
 
   return (
     <div className="grid gap-5">
-      <ClinicalSafetyBanner />
-
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
+      <TabPanel id={["overview", "response", "data", "evidence"]}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <ClinicalSafetyBanner className="min-w-0 flex-1" />
+          <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
         </div>
-      )}
+      </TabPanel>
 
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Phenotype Engine v{PHENOTYPE_ENGINE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Response Engine v{OVARIAN_RESPONSE_ENGINE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Assessment only
-        </Badge>
-      </div>
+      <TabPanel id="overview">
+        <OverallPhenotypeCard result={result} />
+        <div className="grid items-start gap-5 xl:grid-cols-2">
+          <PatientSummaryCard result={result} name={source.name} />
+          <OvarianReserveCard result={result} />
+          <PoseidonPhenotypeCard result={result} />
+          <BolognaCard result={result.bologna} />
+        </div>
+      </TabPanel>
 
-      <OverallPhenotypeCard result={result} />
+      <TabPanel id="response">
+        <OvarianResponseSection result={response} />
+      </TabPanel>
 
-      <div className="grid items-start gap-5 xl:grid-cols-2">
-        <PatientSummaryCard result={result} name={source.name} />
-        <OvarianReserveCard result={result} />
-        <PoseidonPhenotypeCard result={result} />
-        <BolognaCard result={result.bologna} />
-      </div>
-
-      <OvarianResponseSection result={response} />
-
-      <MissingDataPanel result={result} />
-      <PhenotypeSummaryPanel result={result} response={response} />
-
-      <div className="grid items-start gap-5 xl:grid-cols-2">
+      <TabPanel id="data">
+        <MissingDataPanel result={result} />
+        <PhenotypeSummaryPanel result={result} response={response} />
         <PhenotypeTimeline entries={entries} />
-        <PhenotypeEvidencePanel ids={result.evidence} />
-      </div>
+      </TabPanel>
 
-      <FutureModulesPanel />
+      <TabPanel id="evidence">
+        <PhenotypeEvidencePanel ids={result.evidence} />
+        <FutureModulesPanel />
+        <p className="text-[11px] text-muted-foreground">
+          Phenotype Engine v{PHENOTYPE_ENGINE_VERSION} · Response Engine v
+          {OVARIAN_RESPONSE_ENGINE_VERSION} · Assessment only
+        </p>
+      </TabPanel>
     </div>
   );
 }
@@ -192,164 +178,177 @@ function DecisionSupport() {
   return (
     <>
       <PageHeader
-        eyebrow="Specialized Engine · Stage 2 Phenotype Synthesis"
-        title="Patient Phenotype & Knowledge Model"
-        description="One unified physician view combining the implemented assessment engines: POSEIDON classification, the Bologna poor-response definition and the recorded ovarian reserve biomarkers."
+        eyebrow="Stage 2 of 8 · Phenotype"
+        title="Patient phenotype"
+        description="POSEIDON, Bologna and ovarian reserve brought together in one view."
       />
 
       <WorkflowStepper currentStage={2} className="my-4" />
 
-      <PhenotypeDashboard />
-
-      <PageHeader
-        eyebrow="Architecture"
-        title="Clinical Knowledge Model"
-        description="Each module below is an independent, evidence-linked unit. None of them performs a calculation, produces a dose or recommends a protocol — they define what future logic will consume and which publication it must cite."
-      />
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          { label: "Knowledge modules", value: knowledgeModules.length, icon: Brain },
-          { label: "Mapped variables", value: `${captured}/${dataset.length}`, icon: Database },
-          {
-            label: "Modules with linked evidence",
-            value: knowledgeModules.filter((m) => m.evidence.length > 0).length,
-            icon: BookOpen,
-          },
-        ].map((s) => (
-          <div
-            key={s.label}
-            className="animate-rise rounded-2xl border border-border/70 bg-card p-5 shadow-soft"
-          >
-            <s.icon className="size-5 text-primary" />
-            <p className="mt-3 text-2xl font-bold">{hydrated ? s.value : "—"}</p>
-            <p className="text-xs text-muted-foreground">{s.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <SectionCard
-        title="Module registry"
-        description="Status reflects implementation, not clinical availability."
-        contentClassName="p-4"
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "response", label: "Ovarian response", icon: Activity },
+          { id: "data", label: "Data & timeline", icon: ClipboardList },
+          { id: "evidence", label: "Evidence", icon: BookOpen },
+          { id: "model", label: "Knowledge model", icon: Brain },
+        ]}
       >
-        <ul className="grid gap-3 xl:grid-cols-2">
-          {knowledgeModules.map((m) => {
-            const r = readinessById.get(m.id);
-            return (
-              <li
-                key={m.id}
+        <PhenotypeDashboard />
+        <TabPanel id="model">
+          <PageHeader
+            eyebrow="Architecture"
+            title="Clinical Knowledge Model"
+            description="Each module below is an independent, evidence-linked unit. None of them performs a calculation, produces a dose or recommends a protocol — they define what future logic will consume and which publication it must cite."
+          />
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              { label: "Knowledge modules", value: knowledgeModules.length, icon: Brain },
+              { label: "Mapped variables", value: `${captured}/${dataset.length}`, icon: Database },
+              {
+                label: "Modules with linked evidence",
+                value: knowledgeModules.filter((m) => m.evidence.length > 0).length,
+                icon: BookOpen,
+              },
+            ].map((s) => (
+              <div
+                key={s.label}
                 className="animate-rise rounded-2xl border border-border/70 bg-card p-5 shadow-soft"
               >
-                <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
-                    <Lock className="size-4.5" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-semibold">{m.name}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{m.scope}</p>
-                  </div>
-                  <Badge
-                    variant="secondary"
-                    className="ml-auto shrink-0 rounded-lg text-[10px] uppercase"
+                <s.icon className="size-5 text-primary" />
+                <p className="mt-3 text-2xl font-bold">{hydrated ? s.value : "—"}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <SectionCard
+            title="Module registry"
+            description="Status reflects implementation, not clinical availability."
+            contentClassName="p-4"
+          >
+            <ul className="grid gap-3 xl:grid-cols-2">
+              {knowledgeModules.map((m) => {
+                const r = readinessById.get(m.id);
+                return (
+                  <li
+                    key={m.id}
+                    className="animate-rise rounded-2xl border border-border/70 bg-card p-5 shadow-soft"
                   >
-                    {m.status === "not-implemented" ? "Locked" : "Awaiting evidence"}
-                  </Badge>
-                </div>
-
-                <div className="mt-4 space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span>Input data captured</span>
-                    <span>{r ? `${r.available}/${r.required}` : "—"}</span>
-                  </div>
-                  <Progress value={hydrated ? (r?.percent ?? 0) : 0} className="h-1.5" />
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {m.outputs.map((o) => (
-                    <span
-                      key={o}
-                      className="rounded-lg bg-muted px-2 py-1 text-[11px] text-muted-foreground"
-                    >
-                      {o}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-3 border-t border-border/60 pt-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                    Evidence
-                  </p>
-                  {m.evidence.length === 0 ? (
-                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                      <CircleDashed className="size-3" /> No indexed reference yet — module stays
-                      disabled.
-                    </p>
-                  ) : (
-                    <ul className="mt-1 space-y-1">
-                      {m.evidence.map((id) => {
-                        const e = findEvidence(id);
-                        return (
-                          <li key={id} className="text-[11px] text-muted-foreground">
-                            <Link
-                              to="/evidence"
-                              className="font-medium text-primary hover:underline"
-                            >
-                              {e ? `${e.journal} ${e.year}` : id}
-                            </Link>{" "}
-                            — {e?.title ?? "Reference pending"}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </SectionCard>
-
-      <SectionCard
-        title="Variable mapping"
-        description="Assessment fields translated into the canonical variables a future engine will read."
-        contentClassName="p-0"
-      >
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/60 text-[11px] uppercase tracking-wide text-muted-foreground">
-              <tr>
-                <th className="px-5 py-3 font-semibold">Clinical variable</th>
-                <th className="px-5 py-3 font-semibold">Unit</th>
-                <th className="px-5 py-3 font-semibold">Source field(s)</th>
-                <th className="px-5 py-3 font-semibold">Origin</th>
-                <th className="px-5 py-3 font-semibold">Current value</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dataset.map(({ variable, value, present }) => (
-                <tr key={variable.id} className="border-b border-border/40 last:border-0">
-                  <td className="px-5 py-2.5 font-medium">{variable.label}</td>
-                  <td className="px-5 py-2.5 text-muted-foreground">{variable.unit ?? "—"}</td>
-                  <td className="px-5 py-2.5 text-muted-foreground">
-                    {variable.source.join(", ")}
-                  </td>
-                  <td className="px-5 py-2.5 text-muted-foreground">{variable.origin}</td>
-                  <td className="px-5 py-2.5">
-                    {hydrated && present ? (
-                      <span className="font-semibold">
-                        {Array.isArray(value) ? value.join(", ") : String(value)}
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+                        <Lock className="size-4.5" />
                       </span>
-                    ) : (
-                      <span className="text-muted-foreground">Not captured</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </SectionCard>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-semibold">{m.name}</h3>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {m.scope}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="secondary"
+                        className="ml-auto shrink-0 rounded-lg text-[10px] uppercase"
+                      >
+                        {m.status === "not-implemented" ? "Locked" : "Awaiting evidence"}
+                      </Badge>
+                    </div>
+
+                    <div className="mt-4 space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                        <span>Input data captured</span>
+                        <span>{r ? `${r.available}/${r.required}` : "—"}</span>
+                      </div>
+                      <Progress value={hydrated ? (r?.percent ?? 0) : 0} className="h-1.5" />
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {m.outputs.map((o) => (
+                        <span
+                          key={o}
+                          className="rounded-lg bg-muted px-2 py-1 text-[11px] text-muted-foreground"
+                        >
+                          {o}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-3 border-t border-border/60 pt-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        Evidence
+                      </p>
+                      {m.evidence.length === 0 ? (
+                        <p className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                          <CircleDashed className="size-3" /> No indexed reference yet — module
+                          stays disabled.
+                        </p>
+                      ) : (
+                        <ul className="mt-1 space-y-1">
+                          {m.evidence.map((id) => {
+                            const e = findEvidence(id);
+                            return (
+                              <li key={id} className="text-[11px] text-muted-foreground">
+                                <Link
+                                  to="/evidence"
+                                  className="font-medium text-primary hover:underline"
+                                >
+                                  {e ? `${e.journal} ${e.year}` : id}
+                                </Link>{" "}
+                                — {e?.title ?? "Reference pending"}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </SectionCard>
+
+          <SectionCard
+            title="Variable mapping"
+            description="Assessment fields translated into the canonical variables a future engine will read."
+            contentClassName="p-0"
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-border/60 text-[11px] uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="px-5 py-3 font-semibold">Clinical variable</th>
+                    <th className="px-5 py-3 font-semibold">Unit</th>
+                    <th className="px-5 py-3 font-semibold">Source field(s)</th>
+                    <th className="px-5 py-3 font-semibold">Origin</th>
+                    <th className="px-5 py-3 font-semibold">Current value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {dataset.map(({ variable, value, present }) => (
+                    <tr key={variable.id} className="border-b border-border/40 last:border-0">
+                      <td className="px-5 py-2.5 font-medium">{variable.label}</td>
+                      <td className="px-5 py-2.5 text-muted-foreground">{variable.unit ?? "—"}</td>
+                      <td className="px-5 py-2.5 text-muted-foreground">
+                        {variable.source.join(", ")}
+                      </td>
+                      <td className="px-5 py-2.5 text-muted-foreground">{variable.origin}</td>
+                      <td className="px-5 py-2.5">
+                        {hydrated && present ? (
+                          <span className="font-semibold">
+                            {Array.isArray(value) ? value.join(", ") : String(value)}
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground">Not captured</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </SectionCard>
+        </TabPanel>
+      </PageTabs>
     </>
   );
 }

@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Users } from "lucide-react";
+import { BookOpen, LayoutGrid, ShieldCheck, UserRound } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
+import { MoreActions } from "@/components/layout/more-actions";
+import { ClinicalSafetyBanner } from "@/components/engine/clinical-safety-banner";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
 import { buildPhenotype } from "@/lib/engine/phenotype";
@@ -115,49 +117,34 @@ function StartingDosePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 4 of 8 · Starting Dose"
-        title="4. Starting Dose Engine & CONSORT Nomogram"
-        description="Stage 4 of the clinical workflow: Calculates individualized starting gonadotropin doses via the validated CONSORT nomogram (37.5 IU steps) and enforces ESHRE 2025 starting dose ceilings (300 IU/day max)."
+        eyebrow="Stage 4 of 8"
+        title="Starting dose"
+        description="Starting gonadotropin dose, the 300 IU/day ceiling and the evidence behind it."
+        actions={
+          <>
+            <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
+            <MoreActions>
+              <StartingDoseActions result={result} />
+            </MoreActions>
+          </>
+        }
       />
 
       <WorkflowStepper currentStage={4} className="my-4" />
 
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Starting Dose Engine v{STARTING_DOSE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          CONSORT frozen — dose not calculated
-        </Badge>
-        <StartingDoseActions result={result} />
-      </div>
-
-      <StartingDoseSection result={result} />
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "patient", label: "Patient data", icon: UserRound },
+          { id: "evidence", label: "Evidence", icon: BookOpen },
+          { id: "decision", label: "Decision", icon: ShieldCheck },
+        ]}
+      >
+        <TabPanel id="overview">
+          <ClinicalSafetyBanner />
+        </TabPanel>
+        <StartingDoseSection result={result} />
+      </PageTabs>
     </>
   );
 }

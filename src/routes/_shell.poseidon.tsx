@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Loader2, Users } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
 import { PoseidonCard } from "@/components/engine/poseidon-card";
 import { PoseidonSummary } from "@/components/engine/poseidon-summary";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
@@ -94,46 +93,13 @@ function PoseidonPage() {
   return (
     <div className="grid gap-6">
       <PageHeader
-        eyebrow="Workflow Stage 2 of 8 · POSEIDON & Reserve Phenotyping"
-        title="2. POSEIDON Clinical Assessment"
-        description="Stage 2 of the clinical workflow: Evaluates the patient against published POSEIDON criteria (Alviggi et al., 2016) and ovarian reserve biomarker thresholds to stratify low prognosis risk."
+        eyebrow="Stage 2 of 8"
+        title="POSEIDON classification"
+        description="Low-prognosis stratification from age, AMH, AFC and previous response (Alviggi et al., 2016)."
+        actions={<DataSourcePicker records={records} selected={selected} onSelect={setSelected} />}
       />
 
       <WorkflowStepper currentStage={2} />
-
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Module 3 · POSEIDON Engine v{POSEIDON_ENGINE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Classification only
-        </Badge>
-      </div>
 
       {processing ? (
         <section className="animate-rise rounded-2xl border border-border/70 bg-card p-6 shadow-soft">
@@ -150,6 +116,9 @@ function PoseidonPage() {
         <>
           <PoseidonSummary result={result} patientName={source.name} />
           <PoseidonCard result={result} patientName={source.name} />
+          <p className="text-[11px] text-muted-foreground">
+            POSEIDON Engine v{POSEIDON_ENGINE_VERSION} · Classification only
+          </p>
         </>
       )}
     </div>

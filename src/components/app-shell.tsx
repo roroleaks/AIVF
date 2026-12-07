@@ -17,8 +17,6 @@ import {
   Menu,
   Moon,
   Sun,
-  Search,
-  Bell,
   PanelLeftClose,
   PanelLeft,
   Stethoscope,
@@ -27,16 +25,13 @@ import {
   Activity,
   FileWarning,
   ShieldCheck,
-  Sparkles,
   Lock,
   KeyRound,
   RotateCcw,
   Save,
   CheckCircle2,
   Clock,
-  Home,
   ChevronRight,
-  User,
   UserCheck,
   Delete,
   ShieldAlert,
@@ -46,7 +41,6 @@ import { ClinicalIcon } from "@/components/ui/clinical-icon";
 import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import {
   Dialog,
@@ -63,13 +57,6 @@ import { lockSession, authenticateWithPin } from "@/services/auth/session";
 import { useAutoSave } from "@/hooks/use-auto-save";
 import { cn } from "@/lib/utils";
 
-const topNav = [
-  { label: "Patients", to: "/patients", icon: ClipboardPlus },
-  { label: "Protocols", to: "/protocols", icon: Stethoscope },
-  { label: "Reports", to: "/reports", icon: FileText },
-  { label: "Evidence", to: "/evidence", icon: BookOpen },
-] as const;
-
 export interface NavItem {
   label: string;
   to: string;
@@ -80,125 +67,145 @@ export interface NavItem {
 export interface NavSection {
   title: string;
   items: NavItem[];
+  /** Secondary groups start collapsed unless the current page is inside them. */
+  collapsible?: boolean;
 }
 
 const navSections: NavSection[] = [
   {
-    title: "Hospital Workspace",
+    title: "Workspace",
     items: [
-      { label: "Clinical Worklist", to: "/worklist", icon: LayoutDashboard },
-      { label: "Patients Registry", to: "/patients", icon: ClipboardPlus },
+      { label: "Home", to: "/", icon: LayoutDashboard },
+      { label: "Patients", to: "/patients", icon: ClipboardPlus },
+      { label: "Case workspace", to: "/worklist", icon: LayoutDashboard },
       { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
-      { label: "Intelligence Engine", to: "/engine", icon: Cpu },
-      { label: "Clinical Calculator", to: "/calculator", icon: Calculator },
     ],
   },
   {
-    title: "Clinical Workflow (Stages 1 – 8)",
+    title: "Clinical workflow",
     items: [
-      { label: "1. Patient Assessment", to: "/assessment", icon: ClipboardPlus, stageNumber: 1 },
-      { label: "2. POSEIDON Assessment", to: "/poseidon", icon: Compass, stageNumber: 2 },
-      { label: "3. Protocol Recommendation", to: "/protocols", icon: Stethoscope, stageNumber: 3 },
-      { label: "4. Starting Dose Engine", to: "/starting-dose", icon: Syringe, stageNumber: 4 },
-      {
-        label: "5. Monitoring & Dose Adjustment",
-        to: "/monitoring",
-        icon: Activity,
-        stageNumber: 5,
-      },
-      { label: "6. Trigger Decision & Safety", to: "/trigger", icon: Syringe, stageNumber: 6 },
-      {
-        label: "7. Cycle Completion & Safety",
-        to: "/cycle-completion",
-        icon: ShieldCheck,
-        stageNumber: 7,
-      },
-      { label: "8. Clinical Reports", to: "/reports", icon: FileText, stageNumber: 8 },
+      { label: "Assessment", to: "/assessment", icon: ClipboardPlus, stageNumber: 1 },
+      { label: "POSEIDON", to: "/poseidon", icon: Compass, stageNumber: 2 },
+      { label: "Protocol", to: "/protocols", icon: Stethoscope, stageNumber: 3 },
+      { label: "Starting dose", to: "/starting-dose", icon: Syringe, stageNumber: 4 },
+      { label: "Monitoring", to: "/monitoring", icon: Activity, stageNumber: 5 },
+      { label: "Trigger", to: "/trigger", icon: Syringe, stageNumber: 6 },
+      { label: "Cycle completion", to: "/cycle-completion", icon: ShieldCheck, stageNumber: 7 },
+      { label: "Report", to: "/reports", icon: FileText, stageNumber: 8 },
     ],
   },
   {
-    title: "Specialized Engines",
+    title: "Tools",
+    collapsible: true,
     items: [
-      { label: "Patient Phenotype Engine", to: "/decision-support", icon: Brain },
-      { label: "Gonadotropin Selection", to: "/gonadotropins", icon: Pill },
-      { label: "CONSORT Starting Dose", to: "/consort", icon: Syringe },
+      { label: "Phenotype", to: "/decision-support", icon: Brain },
+      { label: "Gonadotropins", to: "/gonadotropins", icon: Pill },
+      { label: "CONSORT dose", to: "/consort", icon: Syringe },
+      { label: "Intelligence engine", to: "/engine", icon: Cpu },
+      { label: "Calculator", to: "/calculator", icon: Calculator },
     ],
   },
   {
-    title: "Evidence & Governance",
+    title: "Evidence",
+    collapsible: true,
     items: [
-      { label: "Evidence Library", to: "/evidence", icon: BookOpen },
-      { label: "Evidence Master Index", to: "/evidence-master", icon: Library },
-      { label: "Evidence Updates", to: "/evidence-updates", icon: Library },
-      { label: "Evidence Requirements", to: "/evidence-requirements", icon: FileWarning },
-      { label: "Update Evidence Center", to: "/evidence-governance", icon: Library },
-      { label: "Full Engine Test", to: "/system-test", icon: FileWarning },
+      { label: "Evidence library", to: "/evidence", icon: BookOpen },
+      { label: "Master index", to: "/evidence-master", icon: Library },
+      { label: "Updates", to: "/evidence-updates", icon: Library },
+      { label: "Requirements", to: "/evidence-requirements", icon: FileWarning },
+      { label: "Governance", to: "/evidence-governance", icon: Library },
+      { label: "Engine test", to: "/system-test", icon: FileWarning },
     ],
   },
   {
     title: "System",
+    collapsible: true,
     items: [
       { label: "Favorites", to: "/favorites", icon: Star },
       { label: "Settings", to: "/settings", icon: Settings },
+      { label: "Help & support", to: "/help", icon: LifeBuoy },
     ],
   },
 ];
 
+function NavLinkItem({
+  item,
+  collapsed,
+  onNavigate,
+}: {
+  item: NavItem;
+  collapsed?: boolean | undefined;
+  onNavigate?: (() => void) | undefined;
+}) {
+  return (
+    <Link
+      to={item.to}
+      activeOptions={{ exact: item.to === "/" }}
+      onClick={onNavigate}
+      title={collapsed ? item.label : undefined}
+      activeProps={{
+        className: "bg-sidebar-accent text-sidebar-accent-foreground font-semibold",
+      }}
+      className={cn(
+        "group flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-slate-700 transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground dark:text-slate-200",
+        collapsed && "justify-center px-0",
+      )}
+    >
+      {item.stageNumber ? (
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+          {item.stageNumber}
+        </span>
+      ) : (
+        <ClinicalIcon
+          name={item.icon}
+          size="inline"
+          className="text-muted-foreground group-hover:text-foreground"
+        />
+      )}
+      {!collapsed && <span className="truncate">{item.label}</span>}
+    </Link>
+  );
+}
+
 function SideNavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
   return (
     <nav
       aria-label="Primary"
-      className="flex flex-col gap-4 px-3 overflow-y-auto max-h-[calc(100vh-140px)] scrollbar-thin"
+      className="flex max-h-[calc(100vh-140px)] flex-col gap-5 overflow-y-auto px-2 scrollbar-thin"
     >
-      {navSections.map((section, sIdx) => (
-        <div key={section.title} className="flex flex-col gap-1">
-          {!collapsed && (
-            <p
-              className={cn(
-                "px-3 pb-1 text-section-title font-semibold tracking-wide",
-                sIdx === 1 ? "text-primary" : "text-foreground",
-              )}
-            >
+      {navSections.map((section) => {
+        const links = section.items.map((item) => (
+          <NavLinkItem key={item.to} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+        ));
+        if (collapsed) {
+          return (
+            <div key={section.title} className="flex flex-col gap-0.5">
+              {links}
+            </div>
+          );
+        }
+        if (section.collapsible) {
+          const containsActive = section.items.some((i) => pathname.startsWith(i.to));
+          return (
+            <details key={section.title} open={containsActive} className="group/nav">
+              <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+                {section.title}
+                <ChevronRight className="size-3.5 transition-transform group-open/nav:rotate-90" />
+              </summary>
+              <div className="mt-1 flex flex-col gap-0.5">{links}</div>
+            </details>
+          );
+        }
+        return (
+          <div key={section.title} className="flex flex-col gap-0.5">
+            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               {section.title}
             </p>
-          )}
-          {section.items.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={onNavigate}
-              title={collapsed ? item.label : undefined}
-              activeProps={{
-                className:
-                  "bg-sidebar-accent text-sidebar-accent-foreground font-semibold shadow-xs ring-1 ring-border/50",
-              }}
-              className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2 text-body text-slate-700 dark:text-slate-200 transition-all hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                collapsed && "justify-center px-0",
-                item.stageNumber && !collapsed && "hover:pl-3.5",
-              )}
-            >
-              {item.stageNumber ? (
-                <span
-                  className={cn(
-                    "flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-all",
-                    "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
-                  )}
-                >
-                  {item.stageNumber}
-                </span>
-              ) : (
-                <ClinicalIcon
-                  name={item.icon}
-                  size="inline"
-                  className="mr-2 text-muted-foreground group-hover:text-foreground"
-                />
-              )}
-              {!collapsed && <span className="truncate">{item.label}</span>}
-            </Link>
-          ))}
-        </div>
-      ))}
+            {links}
+          </div>
+        );
+      })}
     </nav>
   );
 }
@@ -249,154 +256,58 @@ function PatientContextBar({
   patientId,
   age,
   stageTitle,
-  stageNumber,
   lastSavedText,
+  onManualSave,
+  isSaving,
 }: {
   patientName: string;
   patientId: string;
   age: string;
   stageTitle: string;
-  stageNumber?: number | undefined;
   lastSavedText: string;
+  onManualSave: () => void;
+  isSaving: boolean;
 }) {
   return (
     <div
       role="region"
       aria-label="Active Patient Context"
-      className="sticky top-14 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-border/80 bg-background/95 px-4 py-2 backdrop-blur-md shadow-2xs text-xs"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/70 bg-background px-4 py-2 text-xs lg:px-6"
     >
-      <div className="flex items-center gap-3 flex-wrap">
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs border border-primary/20">
-            {patientName.slice(0, 2).toUpperCase()}
-          </div>
-          <span className="text-display-patient text-foreground tracking-tight">{patientName}</span>
-        </div>
+      <Link to="/assessment" className="flex min-w-0 items-center gap-2 hover:opacity-80">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-[11px] font-bold text-primary">
+          {patientName.slice(0, 2).toUpperCase()}
+        </span>
+        <span className="truncate text-sm font-semibold text-foreground">{patientName}</span>
+      </Link>
+      <span className="font-mono text-muted-foreground">{patientId}</span>
+      <span className="text-muted-foreground">Age {age}</span>
+      <span className="hidden text-muted-foreground md:inline">· {stageTitle}</span>
 
-        <span className="text-border">|</span>
-
-        <div className="flex items-center gap-1.5 font-mono text-slate-600 dark:text-slate-300 text-caption">
-          <span>ID:</span>
-          <span className="font-semibold text-foreground">{patientId}</span>
-        </div>
-
-        <span className="text-border">|</span>
-
-        <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300 text-caption">
-          <span>Age:</span>
-          <span className="font-medium text-foreground">{age}</span>
-        </div>
-
-        <span className="text-border">|</span>
-
-        {/* Stage Chip */}
-        <Badge
-          variant="outline"
-          className="gap-1.5 border-border bg-muted/40 text-foreground font-semibold text-[11px] px-2.5 py-0.5"
-        >
-          {stageNumber && <span className="size-1.5 rounded-full bg-primary animate-pulse" />}
-          <span>{stageTitle}</span>
-        </Badge>
-      </div>
-
-      <div className="flex items-center gap-3 ms-auto">
-        {/* Auto-save status indicator */}
-        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-mono">
-          <ClinicalIcon name={CheckCircle2} size="inline" tone="success" className="mr-2" />
-          <span>{lastSavedText}</span>
-        </div>
-
-        <Link to="/patients">
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-7 px-2.5 text-[11px] font-medium border-border/70 hover:bg-muted text-foreground"
-          >
-            <ClinicalIcon name={UserCheck} size="inline" className="mr-2 text-primary" />
-            <span>Change Patient</span>
-          </Button>
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-// -----------------------------------------------------------------------------
-// 2. Sticky Bottom Breadcrumb Component
-// -----------------------------------------------------------------------------
-function StickyBreadcrumb({
-  patientName,
-  stageTitle,
-  onManualSave,
-  isSaving,
-}: {
-  patientName: string;
-  stageTitle: string;
-  onManualSave: () => void;
-  isSaving: boolean;
-}) {
-  return (
-    <footer className="sticky bottom-0 z-30 flex items-center justify-between border-t border-border/80 bg-background/95 px-4 py-2 backdrop-blur-md shadow-md text-xs">
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-1.5 text-muted-foreground flex-wrap"
-      >
-        <Link to="/worklist">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-6 px-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/50 gap-1"
-          >
-            <ClinicalIcon name={Home} size="inline" className="mr-2" />
-            <span>Home</span>
-          </Button>
-        </Link>
-
-        <ClinicalIcon
-          name={ChevronRight}
-          size="inline"
-          className="mx-2 text-muted-foreground/50 rtl:rotate-180"
-        />
-
-        <Link to="/assessment">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-6 px-1.5 text-xs text-foreground font-semibold hover:bg-muted/50 gap-1"
-          >
-            <ClinicalIcon name={User} size="inline" className="mr-2 text-primary" />
-            <span>{patientName}</span>
-          </Button>
-        </Link>
-
-        <ClinicalIcon
-          name={ChevronRight}
-          size="inline"
-          className="mx-2 text-muted-foreground/50 rtl:rotate-180"
-        />
-
-        <Badge
-          variant="secondary"
-          className="h-5 px-2 text-[11px] font-semibold bg-muted text-foreground"
-        >
-          {stageTitle}
-        </Badge>
-      </nav>
-
-      <div className="flex items-center gap-2 ms-auto">
+      <div className="ms-auto flex items-center gap-2">
+        <span className="hidden items-center gap-1.5 text-[11px] text-muted-foreground sm:flex">
+          <CheckCircle2 className="size-3.5 text-emerald-600" />
+          {lastSavedText}
+        </span>
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
           disabled={isSaving}
           onClick={onManualSave}
-          className="h-6.5 px-2.5 text-xs border-border/70 hover:bg-muted text-foreground gap-1.5"
-          title="Manually trigger auto-save routine"
+          className="h-7 gap-1.5 px-2 text-xs"
+          title="Save now"
         >
-          <ClinicalIcon name={Save} size="inline" className="mr-2 text-primary" />
-          <span>{isSaving ? "Saving..." : "Save Now"}</span>
+          <Save className="size-3.5" />
+          {isSaving ? "Saving…" : "Save"}
+        </Button>
+        <Button asChild variant="outline" size="sm" className="h-7 gap-1.5 px-2.5 text-xs">
+          <Link to="/patients">
+            <UserCheck className="size-3.5" />
+            Change patient
+          </Link>
         </Button>
       </div>
-    </footer>
+    </div>
   );
 }
 
@@ -655,47 +566,12 @@ export function AppShell({ children }: { children?: ReactNode }) {
               </Sheet>
 
               <BrandMark className="shrink-0" />
-
-              <nav
-                aria-label="Sections"
-                className="ml-4 hidden min-w-0 items-center gap-1 overflow-hidden xl:flex"
-              >
-                {topNav.map((item) => {
-                  const active = pathname.startsWith(item.to);
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className={cn(
-                        "inline-flex shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-1.5 text-body-emphasis text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
-                        active && "bg-primary-soft text-primary",
-                      )}
-                    >
-                      <ClinicalIcon name={item.icon} size="inline" className="mr-2" />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
             </div>
 
             {/* Top Right Controls & Mandatory Idle-Lock Countdown */}
             <div className="flex shrink-0 items-center gap-2">
-              <Link to="/worklist" className="hidden sm:inline-flex">
-                <Button
-                  size="sm"
-                  className="h-8 gap-2 text-label font-semibold shadow-xs whitespace-nowrap"
-                >
-                  <ClinicalIcon name={Sparkles} size="inline" className="mr-2" />
-                  <span>Hospital Worklist</span>
-                </Button>
-              </Link>
-
               {/* 3. Top-Right Idle Countdown Timer */}
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-label text-muted-foreground hidden sm:inline whitespace-nowrap">
-                  Idle Lock:
-                </span>
                 <div
                   className={cn(
                     "flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono transition-colors shrink-0",
@@ -740,27 +616,6 @@ export function AppShell({ children }: { children?: ReactNode }) {
                 </Button>
               </div>
 
-              <div className="relative hidden 2xl:block">
-                <ClinicalIcon
-                  name={Search}
-                  size="inline"
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                />
-                <Input
-                  placeholder="Search patients, evidence…"
-                  aria-label="Global search"
-                  className="h-9 w-48 rounded-xl border-border/70 bg-background/60 pl-9 text-body"
-                />
-              </div>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden sm:inline-flex"
-                aria-label="Notifications"
-              >
-                <ClinicalIcon name={Bell} size="feature" />
-              </Button>
               <Button
                 variant="ghost"
                 size="icon"
@@ -784,15 +639,16 @@ export function AppShell({ children }: { children?: ReactNode }) {
           patientId={patientId}
           age={age}
           stageTitle={stageInfo.title}
-          stageNumber={stageInfo.stageNumber}
           lastSavedText={lastSavedText}
+          onManualSave={handlePerformSave}
+          isSaving={isSaving}
         />
 
         <div className="flex w-full flex-1">
           <aside
             className={cn(
-              "sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 transition-[width] duration-300 lg:flex",
-              collapsed ? "w-[74px]" : "w-64",
+              "sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-2 py-4 transition-[width] duration-300 lg:flex",
+              collapsed ? "w-[68px]" : "w-60",
             )}
           >
             <SideNavList collapsed={collapsed} />
@@ -813,15 +669,6 @@ export function AppShell({ children }: { children?: ReactNode }) {
                 )}
                 {!collapsed && <span className="text-sm">Collapse</span>}
               </Button>
-              {!collapsed && (
-                <Link
-                  to="/help"
-                  className="mt-2 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/60"
-                >
-                  <ClinicalIcon name={LifeBuoy} size="feature" className="mr-2" />
-                  <span>Help & Support</span>
-                </Link>
-              )}
             </div>
           </aside>
 
@@ -830,36 +677,12 @@ export function AppShell({ children }: { children?: ReactNode }) {
               <TestModeBanner />
               {children ?? <Outlet />}
             </div>
-            <footer className="mx-auto mt-12 flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border/60 py-5 text-xs text-muted-foreground">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/dr-raouf-roshdy.jpg"
-                  alt="Dr Raouf Roshdy"
-                  className="size-8.5 rounded-full object-cover ring-2 ring-primary/20 shadow-xs"
-                />
-                <div className="flex flex-col">
-                  <span className="font-semibold text-foreground tracking-tight">
-                    Created by Dr Raouf Roshdy
-                  </span>
-                  <span className="text-[11px] text-muted-foreground">
-                    All copyrights reserved 2026
-                  </span>
-                </div>
-              </div>
-              <div className="text-[11px] text-muted-foreground font-medium">
-                AIVF v3.1 · ESHRE 2025 Synchronized
-              </div>
+            <footer className="mx-auto mt-12 flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-border/60 py-4 text-[11px] text-muted-foreground">
+              <span>Created by Dr Raouf Roshdy · © 2026</span>
+              <span>AIVF v3.1 · ESHRE 2025</span>
             </footer>
           </main>
         </div>
-
-        {/* 2. Sticky Bottom Breadcrumb */}
-        <StickyBreadcrumb
-          patientName={patientName}
-          stageTitle={stageInfo.title}
-          onManualSave={handlePerformSave}
-          isSaving={isSaving}
-        />
       </div>
 
       {/* 3. PIN Re-Entry Modal on Idle Lock */}

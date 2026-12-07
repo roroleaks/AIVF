@@ -19,24 +19,29 @@ import {
  */
 export function ClinicalSafetyBanner({ className }: { className?: string }) {
   return (
-    <aside
+    <details
       role="note"
       aria-label="Clinical safety notice"
       className={cn(
-        "rounded-2xl border border-border/70 bg-muted/40 px-4 py-3 text-xs leading-relaxed text-muted-foreground",
+        "group rounded-xl border border-border/70 bg-muted/30 px-3.5 py-2 text-xs text-muted-foreground",
         className,
       )}
     >
-      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/80">
-        <ShieldCheck className="size-3.5 text-primary" /> Clinical safety notice
-      </p>
-      <ul className="mt-1.5 grid gap-1 sm:grid-cols-2">
+      <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+        <ShieldCheck className="size-3.5 shrink-0 text-primary" />
+        <span>
+          <span className="font-semibold text-foreground/80">Decision support only</span> — outputs
+          are not prescriptions; the treating physician makes the final decision.
+        </span>
+        <span className="ml-auto shrink-0 text-[11px] text-primary group-open:hidden">Details</span>
+      </summary>
+      <ul className="mt-2 grid gap-1 border-t border-border/60 pt-2 leading-relaxed sm:grid-cols-2">
         <li>Results shown here are classification and prediction outputs, not prescriptions.</li>
         <li>Algorithms marked “Evidence Pending” are not active and produce no recommendation.</li>
         <li>No treatment may be prescribed from an inactive or simulated algorithm.</li>
         <li>The final clinical decision remains the responsibility of the treating physician.</li>
       </ul>
-    </aside>
+    </details>
   );
 }
 

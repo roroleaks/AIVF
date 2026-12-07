@@ -1,11 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Users } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import {
+  BookOpen,
+  ClipboardList,
+  Columns3,
+  FileText,
+  LayoutGrid,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
+import { MoreActions } from "@/components/layout/more-actions";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
+import { ClinicalSafetyBanner } from "@/components/engine/clinical-safety-banner";
 import { GuidelineRecommendationsPanel } from "@/components/engine/guideline-panel";
 import { derivePopulationTags } from "@/lib/engine/guideline-context";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
@@ -18,7 +29,13 @@ import {
 } from "@/lib/engine/protocol-recommendation";
 import {
   ProtocolActions,
-  ProtocolRecommendationSection,
+  ProtocolConsiderationsCard,
+  ProtocolDataSourcesCard,
+  ProtocolDatabaseCard,
+  ProtocolEvidenceCard,
+  ProtocolIntegrationCard,
+  ProtocolRecommendationCard,
+  ProtocolSummaryCard,
 } from "@/components/engine/protocol-recommendation-panel";
 import { buildPatientContext } from "@/lib/clinical/data-mapping";
 import { getConsortDose } from "@/lib/engine/consort-store";
@@ -122,59 +139,79 @@ function ProtocolsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 3 of 8 · Protocol Selection"
-        title="3. Protocol Recommendation & Selection"
-        description="Stage 3 of the clinical workflow: Evaluates evidence-based ovarian stimulation protocol options (GnRH Antagonist vs Agonist) matched against patient phenotype and prior cycle response per ESHRE 2025 guidelines."
+        eyebrow="Stage 3 of 8"
+        title="Protocol selection"
+        description="Stimulation protocol options reviewed against the patient's phenotype and previous response."
+        actions={
+          <>
+            <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
+            <MoreActions>
+              <ProtocolActions result={result} />
+              <Button asChild size="sm" variant="outline">
+                <Link to="/assessment">
+                  <UserRound className="size-4" /> Return to assessment
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/reports">
+                  <FileText className="size-4" /> View report
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/evidence-requirements">
+                  <ClipboardList className="size-4" /> Evidence requirements
+                </Link>
+              </Button>
+            </MoreActions>
+          </>
+        }
       />
 
       <WorkflowStepper currentStage={3} className="my-4" />
 
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "options", label: "Options", icon: Columns3, badge: selection.options.length },
+          { id: "patient", label: "Patient data", icon: UserRound },
+          { id: "evidence", label: "Evidence", icon: BookOpen },
+          { id: "decision", label: "Decision", icon: ShieldCheck },
+        ]}
+      >
+        <TabPanel id="overview">
+          <ClinicalSafetyBanner />
+          <ProtocolRecommendationCard result={result} />
+          <ProtocolSummaryCard result={result} />
+        </TabPanel>
 
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Protocol Selection v{PROTOCOL_SELECTION_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Protocol Engine v{PROTOCOL_ENGINE_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Evidence review only
-        </Badge>
-        <ProtocolActions result={result} />
-      </div>
+        <ProtocolSelectionSection result={selection} />
 
-      <ProtocolSelectionSection result={selection} />
+        <TabPanel id="options">
+          <ProtocolDatabaseCard />
+        </TabPanel>
 
-      <GuidelineRecommendationsPanel
-        module="protocol-recommendation"
-        populations={guidelinePopulations}
-      />
+        <TabPanel id="patient">
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <ProtocolConsiderationsCard result={result} />
+            <ProtocolDataSourcesCard result={result} />
+          </div>
+        </TabPanel>
 
-      <ProtocolRecommendationSection result={result} />
+        <TabPanel id="evidence">
+          <GuidelineRecommendationsPanel
+            module="protocol-recommendation"
+            populations={guidelinePopulations}
+          />
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <ProtocolEvidenceCard ids={result.recommendation.evidenceSource} />
+            <ProtocolIntegrationCard />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Protocol Selection v{PROTOCOL_SELECTION_VERSION} · Protocol Engine v
+            {PROTOCOL_ENGINE_VERSION} · Evidence review only
+          </p>
+        </TabPanel>
+      </PageTabs>
     </>
   );
 }

@@ -17,28 +17,9 @@ export function WorkflowStepper({
   return (
     <nav
       aria-label="8-Stage Clinical Workflow Stepper"
-      className={cn(
-        "rounded-2xl border border-border/70 bg-card/60 p-2.5 backdrop-blur-sm shadow-soft print:hidden",
-        className,
-      )}
+      className={cn("rounded-xl border border-border/70 bg-card/60 p-1.5 print:hidden", className)}
     >
-      <div className="flex items-center justify-between pb-2 px-2 border-b border-border/50 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="flex size-5 items-center justify-center rounded-full bg-primary/20 text-[10px] font-bold text-primary">
-            8
-          </span>
-          <span className="font-semibold text-foreground tracking-tight">
-            Clinical Decision Workflow (Stages 1 – 8)
-          </span>
-        </div>
-        {currentStage && (
-          <span className="text-[11px] text-muted-foreground">
-            Current: <span className="font-semibold text-primary">Stage {currentStage} of 8</span>
-          </span>
-        )}
-      </div>
-
-      <div className="mt-2.5 flex items-center gap-1 overflow-x-auto scrollbar-none pb-0.5">
+      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
         {WORKFLOW_STAGES.map((stage, idx) => {
           const isActive = currentStage === stage.stageNumber;
           const isPassed = currentStage ? stage.stageNumber < currentStage : false;

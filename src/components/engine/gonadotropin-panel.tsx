@@ -1,3 +1,4 @@
+import { TabPanel } from "@/components/layout/page-tabs";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -32,7 +33,6 @@ import {
 import { availabilityLabel, gonadotropinDatabase } from "@/lib/engine/gonadotropin-database";
 import { algorithmStatusTone, evaluateTreatmentGate } from "@/lib/engine/algorithm-status";
 import {
-  ClinicalSafetyBanner,
   EvidencePendingGate,
   HistoricalBadge,
   HistoricalValueNote,
@@ -169,9 +169,7 @@ export function GonadotropinRecommendationCard({
               : algorithmStatusTone[gate.status],
           )}
         >
-          {gate.active && sel.status !== "available"
-            ? "No recommendation for this profile"
-            : gate.statusLabel}
+          {gate.active && sel.status !== "available" ? "No recommendation" : gate.statusLabel}
         </Badge>
       }
     >
@@ -723,18 +721,22 @@ export function GonadotropinActions({ result }: { result: GonadotropinSelectionR
 export function GonadotropinSelectionSection({ result }: { result: GonadotropinSelectionResult }) {
   return (
     <div className="grid gap-5">
-      <ClinicalSafetyBanner />
-      <GonadotropinSummaryCard result={result} />
-
-      <GonadotropinRecommendationCard result={result} />
-      <GonadotropinOptionsCard />
-      <GonadotropinComparisonTable />
-      <PreviousCycleReviewCard result={result} />
-      <div className="grid items-start gap-5 xl:grid-cols-2">
-        <GonadotropinEvidenceCard ids={result.selection.evidenceSource} />
+      <TabPanel id="overview">
+        <GonadotropinRecommendationCard result={result} />
+        <GonadotropinSummaryCard result={result} />
+      </TabPanel>
+      <TabPanel id="options">
+        <GonadotropinOptionsCard />
+        <GonadotropinComparisonTable />
+      </TabPanel>
+      <TabPanel id="patient">
+        <PreviousCycleReviewCard result={result} />
         <GonadotropinDataSourcesCard result={result} />
-      </div>
-      <GonadotropinIntegrationCard />
+      </TabPanel>
+      <TabPanel id="evidence">
+        <GonadotropinEvidenceCard ids={result.selection.evidenceSource} />
+        <GonadotropinIntegrationCard />
+      </TabPanel>
     </div>
   );
 }
