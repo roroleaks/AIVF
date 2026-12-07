@@ -25,7 +25,11 @@ import {
   type MonitoringSeriesPoint,
   type MonitoringVisit,
 } from "./monitoring";
-import { HISTORICAL_VALUE_NOTICE, gatedTreatmentValue } from "./algorithm-status";
+import {
+  HISTORICAL_VALUE_NOTICE,
+  gatedTreatmentValue,
+  isTreatmentAlgorithmActive,
+} from "./algorithm-status";
 
 export const CYCLE_COMPLETION_VERSION = "1.0.0";
 
@@ -124,6 +128,12 @@ export interface OhssFactor {
 
 export interface OhssPanel {
   level?: OhssRiskLevel;
+  /**
+   * False when the current-cycle inputs the risk tiers depend on (a monitoring
+   * visit with estradiol and the ≥ 10 mm follicle count) are missing. A "low"
+   * level is then a default, not a finding, and must not be shown as one.
+   */
+  assessable?: boolean;
   historical: OhssFactor[];
   current: OhssFactor[];
   documentedMarkers: string[];
@@ -298,7 +308,9 @@ export function buildCycleCompletion(
       label: "Protocol (entered)",
       value: gatedTreatmentValue("protocol-recommendation", protocol.recommendation.recommended)
         ? String(protocol.recommendation.recommended)
-        : "Protocol recommendation algorithm: Evidence Pending",
+        : isTreatmentAlgorithmActive("protocol-recommendation")
+          ? "Not selected — no recommendation for this profile (Physician Decision Pending)"
+          : "Protocol recommendation algorithm: Evidence Pending",
       available: false,
     },
     {
@@ -697,8 +709,18 @@ export function buildCycleCompletion(
     ohssDetail = `Moderate OHSS risk identified (E2 ${latestE2} pg/mL, ${latestF10} follicles ≥ 10 mm). Close monitoring of fluid balance; consider reduced-dose hCG trigger (5,000 IU or rhCG 250 µg) or agonist trigger if cohort accelerates.`;
   }
 
+  const ohssAssessable =
+    latest !== null && num(latest.estradiol) !== null && num(latest.follicles10) !== null;
+  if (ohssLevel === "low" && !ohssAssessable) {
+    ohssStatus = "OHSS Risk Not Assessable — Current Monitoring Data Missing";
+    ohssDetail = !latest
+      ? "No monitoring visit has been recorded for this cycle. OHSS risk cannot be stratified until estradiol and the follicle count (≥ 10 mm) are entered; the absence of data is not evidence of low risk."
+      : "The latest monitoring visit lacks estradiol and/or the follicle count (≥ 10 mm). OHSS risk cannot be stratified until both are entered; the absence of data is not evidence of low risk.";
+  }
+
   const ohss: OhssPanel = {
     level: ohssLevel,
+    assessable: ohssAssessable,
     historical,
     current,
     documentedMarkers,

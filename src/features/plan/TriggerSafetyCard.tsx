@@ -122,6 +122,14 @@ export function TriggerSafetyCard({
         iconClass: "text-safety-warning rotate-45",
       };
     }
+    if (ohss.assessable === false) {
+      return {
+        shape: Circle,
+        label: "OHSS RISK NOT ASSESSABLE",
+        colorClass: "border-border bg-muted text-muted-foreground font-bold",
+        iconClass: "text-muted-foreground",
+      };
+    }
     return {
       shape: Circle,
       label: "LOW OHSS RISK",

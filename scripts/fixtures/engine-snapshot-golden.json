@@ -3271,6 +3271,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -4176,7 +4177,7 @@
         "statusLabel": "CRITERIA MET — READY FOR TRIGGER",
         "algorithmStatus": "ACTIVE",
         "headline": "Trigger Readiness Achieved: Follicular cohort meets international trigger criteria (≥ 3 follicles ≥ 17 mm or lead ≥ 18 mm).",
-        "explanation": "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+        "explanation": "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded.",
         "follicularSummary": "Day 10: — follicle(s), largest 19 mm, ≥17 mm: 4.",
         "hormonalSummary": "Estradiol (E2) 2400 pg/mL · LH Not recorded · Progesterone (P4) 0.9 ng/mL",
         "endometrialSummary": "10 mm (Not documented)",
@@ -4238,9 +4239,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Administer 35 to 37 hours (standard 36h) prior to planned oocyte retrieval (OPU).",
-      "triggerTypeStatus": "Primary Recommendation: Recombinant hCG Trigger (Standard Maturation & Fresh Transfer Protocol)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -9039,9 +9040,9 @@
         }
       ],
       "recommendation": {
-        "status": "available",
-        "message": "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile.",
-        "recommended": "gnrh-antagonist",
+        "status": "not-implemented",
+        "message": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only.",
+        "recommended": null,
         "primary": "gnrh-antagonist",
         "alternatives": [
           "microflare",
@@ -9053,7 +9054,7 @@
           "poseidon-2016-alviggi"
         ],
         "explanation": {
-          "clinicalRationale": "GnRH antagonist protocol is recommended for predicted poor responders, POSEIDON groups, and Bologna criteria (ESHRE 2025 Rec 18, 22; Hum Reprod. 2026;41(4):498-514; doi: 10.1093/humrep/deag018). The antagonist avoids profound pituitary downregulation and heavy suppression of early follicular recruitment, reducing stimulation duration and gonadotropin consumption with equivalent live birth rates. Starting dose is strictly capped at the 300 IU/day hard ceiling per ESHRE 2025 Rec 20 (Strong recommendation, High Quality). Delayed-start ovarian stimulation is probably not recommended (ESHRE 2025 Rec 17), and routine estrogen pre-treatment is not recommended (ESHRE 2025 Rec 6). Microflare (short agonist flare) is an alternative to utilize endogenous flare. In very low reserve, modified natural cycle may be considered per ESHRE 2025 Rec 19 (GPP).",
+          "clinicalRationale": "Leading category, not a recommendation. The transcribed ESHRE 2025 statement recommends the GnRH antagonist protocol over GnRH agonist protocols in the general IVF/ICSI population (comparable efficacy, higher safety). No transcribed statement extends a protocol preference to predicted low responders or POSEIDON groups, so the choice between GnRH antagonist, microflare and modified natural cycle remains a physician decision. Independently of protocol, a daily gonadotropin dose above 300 IU/day is not recommended, delayed-start stimulation is probably not recommended for predicted low responders, and routine estrogen pre-treatment is probably not recommended in antagonist protocols.",
           "supportingVariables": [
             "Age: 42 years",
             "AMH: 0.5 ng/mL",
@@ -9810,7 +9811,7 @@
         "poseidonGroup": "Group 4",
         "bolognaStatus": "Bologna criteria fulfilled — poor ovarian response",
         "expectedResponse": "Very Poor Response",
-        "selectedProtocol": "gnrh-antagonist",
+        "selectedProtocol": "No protocol selected",
         "previousGonadotropin": null,
         "previousOocyteYield": "2 oocyte(s) — Cycle 1 — 2025",
         "poorResponseHistory": true,
@@ -9832,12 +9833,13 @@
         }
       ],
       "selection": {
-        "status": "available",
-        "message": "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve.",
-        "recommended": "hp-hmg",
+        "status": "not-implemented",
+        "message": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision.",
+        "recommended": null,
         "alternatives": [
           "recombinant-fsh",
-          "fsh-lh-combination"
+          "fsh-lh-combination",
+          "hp-hmg"
         ],
         "evidenceSource": [
           "eshre-2025-ovarian-stimulation-update",
@@ -9861,7 +9863,7 @@
           "eshre-2025-rec-31"
         ],
         "explanation": {
-          "whySelected": "Highly purified hMG (hp-hMG) is recommended as a preferred preparation for women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR). Provides dual FSH and LH/hCG activity in a single preparation. Recombinant FSH with r-hLH or fixed combination (2:1) is an equally recommended alternative (ESHRE 2025 Rec 25, 29, 30).",
+          "whySelected": "No preparation is selected. For women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR), r-hFSH alone and r-hFSH with r-hLH are probably equally recommended (ESHRE 2025 Rec 29, 30, Conditional); hp-hMG is listed as an option for physician review, not as a preferred preparation.",
           "supportingCharacteristics": [
             "Expected response: Very Poor Response",
             "Age 42 years",
@@ -9915,8 +9917,8 @@
         {
           "id": "protocol",
           "label": "Protocol recommendation",
-          "available": true,
-          "detail": "gnrh-antagonist"
+          "available": false,
+          "detail": "Awaiting validated rules"
         },
         {
           "id": "cycles",
@@ -10734,16 +10736,16 @@
           {
             "id": "protocol",
             "label": "Protocol",
-            "value": "gnrh-antagonist",
+            "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
             "available": false,
-            "detail": "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile."
+            "detail": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
           },
           {
             "id": "gonadotropin",
             "label": "Gonadotropin",
-            "value": "hp-hmg",
+            "value": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
             "available": false,
-            "detail": "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve."
+            "detail": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
           },
           {
             "id": "starting-dose",
@@ -10805,8 +10807,8 @@
           "evidenceStatus": "Descriptive prediction. Any difference from the observed response is arithmetic only and does not imply under- or over-response.",
           "available": true
         },
-        "currentProtocol": "gnrh-antagonist",
-        "currentGonadotropin": "hp-hmg",
+        "currentProtocol": "Not selected — no recommendation for this profile (Physician Decision Pending)",
+        "currentGonadotropin": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
         "safetyMarkers": [
           "Expected Poor Response",
           "Reduced Ovarian Reserve",
@@ -11295,7 +11297,7 @@
         {
           "id": "protocol",
           "label": "Protocol (entered)",
-          "value": "gnrh-antagonist",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "available": false
         },
         {
@@ -11454,8 +11456,8 @@
           },
           {
             "label": "Protocol",
-            "value": "gnrh-antagonist",
-            "present": true
+            "value": "Not recorded",
+            "present": false
           }
         ],
         "missing": [
@@ -11463,7 +11465,8 @@
           "Follicles ≥ 17 mm",
           "LH",
           "Progesterone",
-          "Endometrium"
+          "Endometrium",
+          "Protocol"
         ],
         "requiredEvidence": [
           "ESHRE ovarian stimulation guideline — trigger chapter: the recommendation statements defining when final oocyte maturation is triggered (follicle-size and count criteria as published).",
@@ -11531,6 +11534,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -11676,6 +11680,7 @@
           "Trigger data surface: LH",
           "Trigger data surface: Progesterone",
           "Trigger data surface: Endometrium",
+          "Trigger data surface: Protocol",
           "Freeze-all data surface: Progesterone (latest)",
           "Freeze-all data surface: Endometrial thickness",
           "Day 6: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -11687,6 +11692,7 @@
         "Trigger data surface: LH",
         "Trigger data surface: Progesterone",
         "Trigger data surface: Endometrium",
+        "Trigger data surface: Protocol",
         "Freeze-all data surface: Progesterone (latest)",
         "Freeze-all data surface: Endometrial thickness",
         "Day 6: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -11806,7 +11812,7 @@
             {
               "id": "protocol",
               "label": "Protocol",
-              "value": "gnrh-antagonist",
+              "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
               "present": true
             },
             {
@@ -11865,7 +11871,7 @@
         {
           "id": "protocol",
           "label": "Protocol",
-          "value": "gnrh-antagonist",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "present": true
         },
         {
@@ -12231,7 +12237,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Recommended Standard Option: Safe for patients with controlled OHSS risk planning fresh embryo transfer.",
           "validatedPopulation": "Normal and expected poor ovarian responders with low OHSS risk (peak E2 < 3,000 pg/mL, < 15 follicles ≥ 11 mm) undergoing fresh embryo transfer.",
-          "currentPatient": "42 years · BMI 23.3 · Group 4 · gnrh-antagonist",
+          "currentPatient": "42 years · BMI 23.3 · Group 4 · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -12314,7 +12320,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Eligible: Patient is in a GnRH Antagonist protocol. Indicated for elective freeze-all or PGT-A cycles.",
           "validatedPopulation": "Predicted high responders, PCOS patients, patients with peak E2 > 3,500 pg/mL or ≥ 18–20 follicles ≥ 11 mm, or planned elective freeze-all / PGT cycles.",
-          "currentPatient": "42 years · BMI 23.3 · Group 4 · gnrh-antagonist",
+          "currentPatient": "42 years · BMI 23.3 · Group 4 · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Pituitary suppression protocol",
             "Largest follicle diameter",
@@ -12395,7 +12401,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Recommended: Dual trigger significantly improves metaphase II (MII) oocyte maturation in POSEIDON / suboptimal responder cohorts.",
           "validatedPopulation": "Normal responders in GnRH antagonist protocol planning fresh transfer, or patients with previous low oocyte maturation rate (MII < 60%), POSEIDON groups, or poor responder cohorts.",
-          "currentPatient": "42 years · BMI 23.3 · Group 4 · gnrh-antagonist",
+          "currentPatient": "42 years · BMI 23.3 · Group 4 · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -12423,7 +12429,7 @@
         "statusLabel": "STIMULATION ONGOING",
         "algorithmStatus": "ACTIVE",
         "headline": "Follicular cohort under 14 mm. Continue stimulation and re-evaluate in 48–72 hours.",
-        "explanation": "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+        "explanation": "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded.",
         "follicularSummary": "Day 6: — follicle(s), largest 12 mm, ≥17 mm: —.",
         "hormonalSummary": "Estradiol (E2) 380 pg/mL · LH Not recorded · Progesterone (P4) Not recorded",
         "endometrialSummary": "Not recorded (Not documented)",
@@ -12506,9 +12512,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin 0.2 mg s.c. PLUS low-dose hCG 1,000–1,500 IU s.c. simultaneously",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Continue stimulation (lead follicle < 14 mm). Re-evaluate in 48–72 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Dual Trigger (GnRH Agonist + Low-Dose hCG to enhance MII maturation)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -13522,32 +13528,32 @@
           "number": 9,
           "title": "Protocol Selection & Ovarian Stimulation Plan",
           "icon": "route",
-          "status": "complete",
-          "summary": "Available",
+          "status": "pending-evidence",
+          "summary": "Evidence Algorithm Pending",
           "fields": [
             {
               "label": "Treatment recommendation algorithm",
-              "value": "Active",
+              "value": "Evidence Pending",
               "present": true
             },
             {
               "label": "Selected protocol",
-              "value": "GnRH Antagonist",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Protocol status",
-              "value": "Available",
+              "value": "Awaiting validated rules",
               "present": true
             },
             {
               "label": "Primary recommendation",
-              "value": "GnRH antagonist protocol is recommended for predicted poor responders, POSEIDON groups, and Bologna criteria (ESHRE 2025 Rec 18, 22; Hum Reprod. 2026;41(4):498-514; doi: 10.1093/humrep/deag018). The antagonist avoids profound pituitary downregulation and heavy suppression of early follicular recruitment, reducing stimulation duration and gonadotropin consumption with equivalent live birth rates. Starting dose is strictly capped at the 300 IU/day hard ceiling per ESHRE 2025 Rec 20 (Strong recommendation, High Quality). Delayed-start ovarian stimulation is probably not recommended (ESHRE 2025 Rec 17), and routine estrogen pre-treatment is not recommended (ESHRE 2025 Rec 6). Microflare (short agonist flare) is an alternative to utilize endogenous flare. In very low reserve, modified natural cycle may be considered per ESHRE 2025 Rec 19 (GPP).",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
               "label": "Alternative protocols",
-              "value": "Microflare, Modified Natural Cycle",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -13630,39 +13636,40 @@
               "emptyLabel": "No evidence linked."
             }
           ],
-          "tables": []
+          "tables": [],
+          "pendingNote": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
         },
         {
           "id": "gonadotropin-plan",
           "number": 10,
           "title": "Gonadotropin Evidence Review",
           "icon": "syringe",
-          "status": "complete",
-          "summary": "Available",
+          "status": "pending-evidence",
+          "summary": "Evidence Algorithm Pending",
           "fields": [
             {
               "label": "Gonadotropin selection algorithm",
-              "value": "Active",
+              "value": "Evidence Pending",
               "present": true
             },
             {
               "label": "Selected medication (algorithm)",
-              "value": "Highly purified hMG (menotropins)",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Medication type (algorithm)",
-              "value": "Human menopausal gonadotropin",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Selection status",
-              "value": "Available",
+              "value": "Not yet available",
               "present": true
             },
             {
               "label": "Primary recommendation",
-              "value": "Highly purified hMG (hp-hMG) is recommended as a preferred preparation for women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR). Provides dual FSH and LH/hCG activity in a single preparation. Recombinant FSH with r-hLH or fixed combination (2:1) is an equally recommended alternative (ESHRE 2025 Rec 25, 29, 30).",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -13773,7 +13780,8 @@
               ],
               "emptyLabel": "No previous stimulation cycle recorded."
             }
-          ]
+          ],
+          "pendingNote": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
         },
         {
           "id": "consort-dose",
@@ -14186,6 +14194,7 @@
                 "Trigger data surface: LH",
                 "Trigger data surface: Progesterone",
                 "Trigger data surface: Endometrium",
+                "Trigger data surface: Protocol",
                 "Freeze-all data surface: Progesterone (latest)",
                 "Freeze-all data surface: Endometrial thickness",
                 "Day 6: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -15507,17 +15516,23 @@
         {
           "id": "missing-cycle-5",
           "kind": "missing",
-          "label": "Freeze-all data surface: Progesterone (latest)",
+          "label": "Trigger data surface: Protocol",
           "detail": "Required by the cycle completion data surface."
         },
         {
           "id": "missing-cycle-6",
           "kind": "missing",
-          "label": "Freeze-all data surface: Endometrial thickness",
+          "label": "Freeze-all data surface: Progesterone (latest)",
           "detail": "Required by the cycle completion data surface."
         },
         {
           "id": "missing-cycle-7",
+          "kind": "missing",
+          "label": "Freeze-all data surface: Endometrial thickness",
+          "detail": "Required by the cycle completion data surface."
+        },
+        {
+          "id": "missing-cycle-8",
           "kind": "missing",
           "label": "Day 6: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness",
           "detail": "Required by the cycle completion data surface."
@@ -15821,7 +15836,7 @@
             "Ultrasound findings: AFC 3"
           ],
           "reasoning": [
-            "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile."
+            "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
           ],
           "evidence": [
             "eshre-2025-ovarian-stimulation-update",
@@ -15848,19 +15863,20 @@
             "Bologna assessment: Bologna criteria fulfilled — poor ovarian response",
             "Ovarian reserve: severely reduced",
             "Ovarian response prediction: Very Poor Response",
-            "Protocol recommendation: gnrh-antagonist",
             "Previous IVF cycles: 1 cycle record(s)",
             "Previous stimulation outcomes: Not recorded"
           ],
           "reasoning": [
-            "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve."
+            "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
           ],
           "evidence": [
             "eshre-2025-ovarian-stimulation-update",
             "poseidon-2016-alviggi",
             "asrm-2016-ohss-prevention"
           ],
-          "unavailable": [],
+          "unavailable": [
+            "Protocol recommendation"
+          ],
           "inactive": [
             "Medication selection rules",
             "Indication and contraindication tables"
@@ -15965,6 +15981,7 @@
             "Trigger data surface: LH",
             "Trigger data surface: Progesterone",
             "Trigger data surface: Endometrium",
+            "Trigger data surface: Protocol",
             "Freeze-all data surface: Progesterone (latest)",
             "Freeze-all data surface: Endometrial thickness",
             "Day 6: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -16081,9 +16098,9 @@
           {
             "id": "clinical-decisions",
             "label": "Clinical Decisions",
-            "complete": 3,
+            "complete": 1,
             "total": 3,
-            "percent": 100,
+            "percent": 33,
             "detail": "Protocol, gonadotropin and starting-dose rules activate once the published tables are transcribed into the Evidence Library."
           },
           {
@@ -16100,7 +16117,7 @@
             "complete": 0,
             "total": 3,
             "percent": 0,
-            "detail": "Trigger, OHSS and freeze-all algorithms are locked. 8 outstanding monitoring item(s)."
+            "detail": "Trigger, OHSS and freeze-all algorithms are locked. 9 outstanding monitoring item(s)."
           },
           {
             "id": "reporting",
@@ -19838,6 +19855,7 @@
       },
       "ohss": {
         "level": "high",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -20760,7 +20778,7 @@
         "statusLabel": "APPROACHING READINESS — MONITORING REQUIRED",
         "algorithmStatus": "ACTIVE",
         "headline": "Lead follicle has reached 14–16 mm. Standard growth rate is 1.5–2 mm/day; re-evaluate in 24–48 hours.",
-        "explanation": "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+        "explanation": "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded.",
         "follicularSummary": "Day 8: — follicle(s), largest 15 mm, ≥17 mm: —.",
         "hormonalSummary": "Estradiol (E2) 4800 pg/mL · LH Not recorded · Progesterone (P4) Not recorded",
         "endometrialSummary": "Not recorded (Not documented)",
@@ -20850,9 +20868,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin acetate 0.2 mg s.c. (or Leuprolide acetate 1.0–2.0 mg s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Approaching readiness (lead follicle 14–16 mm). Schedule ultrasound & E2 repeat in 24–48 hours.",
-      "triggerTypeStatus": "Primary Recommendation: GnRH Agonist Trigger (OHSS Prevention & Elective Freeze-All Strategy)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -25634,9 +25652,9 @@
         }
       ],
       "recommendation": {
-        "status": "available",
-        "message": "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile.",
-        "recommended": "gnrh-antagonist",
+        "status": "not-implemented",
+        "message": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only.",
+        "recommended": null,
         "primary": "gnrh-antagonist",
         "alternatives": [
           "microflare",
@@ -25648,7 +25666,7 @@
           "poseidon-2016-alviggi"
         ],
         "explanation": {
-          "clinicalRationale": "GnRH antagonist protocol is recommended for predicted poor responders, POSEIDON groups, and Bologna criteria (ESHRE 2025 Rec 18, 22; Hum Reprod. 2026;41(4):498-514; doi: 10.1093/humrep/deag018). The antagonist avoids profound pituitary downregulation and heavy suppression of early follicular recruitment, reducing stimulation duration and gonadotropin consumption with equivalent live birth rates. Starting dose is strictly capped at the 300 IU/day hard ceiling per ESHRE 2025 Rec 20 (Strong recommendation, High Quality). Delayed-start ovarian stimulation is probably not recommended (ESHRE 2025 Rec 17), and routine estrogen pre-treatment is not recommended (ESHRE 2025 Rec 6). Microflare (short agonist flare) is an alternative to utilize endogenous flare. In very low reserve, modified natural cycle may be considered per ESHRE 2025 Rec 19 (GPP).",
+          "clinicalRationale": "Leading category, not a recommendation. The transcribed ESHRE 2025 statement recommends the GnRH antagonist protocol over GnRH agonist protocols in the general IVF/ICSI population (comparable efficacy, higher safety). No transcribed statement extends a protocol preference to predicted low responders or POSEIDON groups, so the choice between GnRH antagonist, microflare and modified natural cycle remains a physician decision. Independently of protocol, a daily gonadotropin dose above 300 IU/day is not recommended, delayed-start stimulation is probably not recommended for predicted low responders, and routine estrogen pre-treatment is probably not recommended in antagonist protocols.",
           "supportingVariables": [
             "Age: 36 years",
             "AMH: 1.5 ng/mL",
@@ -26397,7 +26415,7 @@
         "poseidonGroup": "Group 2b",
         "bolognaStatus": "Bologna criteria not fulfilled",
         "expectedResponse": "Suboptimal Response",
-        "selectedProtocol": "gnrh-antagonist",
+        "selectedProtocol": "No protocol selected",
         "previousGonadotropin": null,
         "previousOocyteYield": "7 oocyte(s) — Cycle 1 — 2024",
         "poorResponseHistory": false,
@@ -26419,12 +26437,13 @@
         }
       ],
       "selection": {
-        "status": "available",
-        "message": "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve.",
-        "recommended": "hp-hmg",
+        "status": "not-implemented",
+        "message": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision.",
+        "recommended": null,
         "alternatives": [
           "recombinant-fsh",
-          "fsh-lh-combination"
+          "fsh-lh-combination",
+          "hp-hmg"
         ],
         "evidenceSource": [
           "eshre-2025-ovarian-stimulation-update",
@@ -26448,7 +26467,7 @@
           "eshre-2025-rec-31"
         ],
         "explanation": {
-          "whySelected": "Highly purified hMG (hp-hMG) is recommended as a preferred preparation for women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR). Provides dual FSH and LH/hCG activity in a single preparation. Recombinant FSH with r-hLH or fixed combination (2:1) is an equally recommended alternative (ESHRE 2025 Rec 25, 29, 30).",
+          "whySelected": "No preparation is selected. For women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR), r-hFSH alone and r-hFSH with r-hLH are probably equally recommended (ESHRE 2025 Rec 29, 30, Conditional); hp-hMG is listed as an option for physician review, not as a preferred preparation.",
           "supportingCharacteristics": [
             "Expected response: Suboptimal Response",
             "Age 36 years",
@@ -26501,8 +26520,8 @@
         {
           "id": "protocol",
           "label": "Protocol recommendation",
-          "available": true,
-          "detail": "gnrh-antagonist"
+          "available": false,
+          "detail": "Awaiting validated rules"
         },
         {
           "id": "cycles",
@@ -27320,16 +27339,16 @@
           {
             "id": "protocol",
             "label": "Protocol",
-            "value": "gnrh-antagonist",
+            "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
             "available": false,
-            "detail": "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile."
+            "detail": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
           },
           {
             "id": "gonadotropin",
             "label": "Gonadotropin",
-            "value": "hp-hmg",
+            "value": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
             "available": false,
-            "detail": "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve."
+            "detail": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
           },
           {
             "id": "starting-dose",
@@ -27391,8 +27410,8 @@
           "evidenceStatus": "Descriptive prediction. Any difference from the observed response is arithmetic only and does not imply under- or over-response.",
           "available": true
         },
-        "currentProtocol": "gnrh-antagonist",
-        "currentGonadotropin": "hp-hmg",
+        "currentProtocol": "Not selected — no recommendation for this profile (Physician Decision Pending)",
+        "currentGonadotropin": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
         "safetyMarkers": [
           "Expected Suboptimal Response"
         ]
@@ -27870,7 +27889,7 @@
         {
           "id": "protocol",
           "label": "Protocol (entered)",
-          "value": "gnrh-antagonist",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "available": false
         },
         {
@@ -28029,8 +28048,8 @@
           },
           {
             "label": "Protocol",
-            "value": "gnrh-antagonist",
-            "present": true
+            "value": "Not recorded",
+            "present": false
           }
         ],
         "missing": [
@@ -28038,7 +28057,8 @@
           "Follicles ≥ 17 mm",
           "LH",
           "Progesterone",
-          "Endometrium"
+          "Endometrium",
+          "Protocol"
         ],
         "requiredEvidence": [
           "ESHRE ovarian stimulation guideline — trigger chapter: the recommendation statements defining when final oocyte maturation is triggered (follicle-size and count criteria as published).",
@@ -28106,6 +28126,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -28251,6 +28272,7 @@
           "Trigger data surface: LH",
           "Trigger data surface: Progesterone",
           "Trigger data surface: Endometrium",
+          "Trigger data surface: Protocol",
           "Freeze-all data surface: Progesterone (latest)",
           "Freeze-all data surface: Endometrial thickness",
           "Day 7: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -28262,6 +28284,7 @@
         "Trigger data surface: LH",
         "Trigger data surface: Progesterone",
         "Trigger data surface: Endometrium",
+        "Trigger data surface: Protocol",
         "Freeze-all data surface: Progesterone (latest)",
         "Freeze-all data surface: Endometrial thickness",
         "Day 7: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -28381,7 +28404,7 @@
             {
               "id": "protocol",
               "label": "Protocol",
-              "value": "gnrh-antagonist",
+              "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
               "present": true
             },
             {
@@ -28440,7 +28463,7 @@
         {
           "id": "protocol",
           "label": "Protocol",
-          "value": "gnrh-antagonist",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "present": true
         },
         {
@@ -28806,7 +28829,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Recommended Standard Option: Safe for patients with controlled OHSS risk planning fresh embryo transfer.",
           "validatedPopulation": "Normal and expected poor ovarian responders with low OHSS risk (peak E2 < 3,000 pg/mL, < 15 follicles ≥ 11 mm) undergoing fresh embryo transfer.",
-          "currentPatient": "36 years · BMI 27 · Group 2b · gnrh-antagonist",
+          "currentPatient": "36 years · BMI 27 · Group 2b · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -28889,7 +28912,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Eligible: Patient is in a GnRH Antagonist protocol. Indicated for elective freeze-all or PGT-A cycles.",
           "validatedPopulation": "Predicted high responders, PCOS patients, patients with peak E2 > 3,500 pg/mL or ≥ 18–20 follicles ≥ 11 mm, or planned elective freeze-all / PGT cycles.",
-          "currentPatient": "36 years · BMI 27 · Group 2b · gnrh-antagonist",
+          "currentPatient": "36 years · BMI 27 · Group 2b · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Pituitary suppression protocol",
             "Largest follicle diameter",
@@ -28970,7 +28993,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Recommended: Dual trigger significantly improves metaphase II (MII) oocyte maturation in POSEIDON / suboptimal responder cohorts.",
           "validatedPopulation": "Normal responders in GnRH antagonist protocol planning fresh transfer, or patients with previous low oocyte maturation rate (MII < 60%), POSEIDON groups, or poor responder cohorts.",
-          "currentPatient": "36 years · BMI 27 · Group 2b · gnrh-antagonist",
+          "currentPatient": "36 years · BMI 27 · Group 2b · Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -28998,7 +29021,7 @@
         "statusLabel": "APPROACHING READINESS — MONITORING REQUIRED",
         "algorithmStatus": "ACTIVE",
         "headline": "Lead follicle has reached 14–16 mm. Standard growth rate is 1.5–2 mm/day; re-evaluate in 24–48 hours.",
-        "explanation": "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+        "explanation": "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded.",
         "follicularSummary": "Day 7: — follicle(s), largest 14 mm, ≥17 mm: —.",
         "hormonalSummary": "Estradiol (E2) 1100 pg/mL · LH Not recorded · Progesterone (P4) Not recorded",
         "endometrialSummary": "Not recorded (Not documented)",
@@ -29081,9 +29104,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin 0.2 mg s.c. PLUS low-dose hCG 1,000–1,500 IU s.c. simultaneously",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Approaching readiness (lead follicle 14–16 mm). Schedule ultrasound & E2 repeat in 24–48 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Dual Trigger (GnRH Agonist + Low-Dose hCG to enhance MII maturation)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -30097,32 +30120,32 @@
           "number": 9,
           "title": "Protocol Selection & Ovarian Stimulation Plan",
           "icon": "route",
-          "status": "complete",
-          "summary": "Available",
+          "status": "pending-evidence",
+          "summary": "Evidence Algorithm Pending",
           "fields": [
             {
               "label": "Treatment recommendation algorithm",
-              "value": "Active",
+              "value": "Evidence Pending",
               "present": true
             },
             {
               "label": "Selected protocol",
-              "value": "GnRH Antagonist",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Protocol status",
-              "value": "Available",
+              "value": "Awaiting validated rules",
               "present": true
             },
             {
               "label": "Primary recommendation",
-              "value": "GnRH antagonist protocol is recommended for predicted poor responders, POSEIDON groups, and Bologna criteria (ESHRE 2025 Rec 18, 22; Hum Reprod. 2026;41(4):498-514; doi: 10.1093/humrep/deag018). The antagonist avoids profound pituitary downregulation and heavy suppression of early follicular recruitment, reducing stimulation duration and gonadotropin consumption with equivalent live birth rates. Starting dose is strictly capped at the 300 IU/day hard ceiling per ESHRE 2025 Rec 20 (Strong recommendation, High Quality). Delayed-start ovarian stimulation is probably not recommended (ESHRE 2025 Rec 17), and routine estrogen pre-treatment is not recommended (ESHRE 2025 Rec 6). Microflare (short agonist flare) is an alternative to utilize endogenous flare. In very low reserve, modified natural cycle may be considered per ESHRE 2025 Rec 19 (GPP).",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
               "label": "Alternative protocols",
-              "value": "Microflare, Modified Natural Cycle",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -30199,39 +30222,40 @@
               "emptyLabel": "No evidence linked."
             }
           ],
-          "tables": []
+          "tables": [],
+          "pendingNote": "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
         },
         {
           "id": "gonadotropin-plan",
           "number": 10,
           "title": "Gonadotropin Evidence Review",
           "icon": "syringe",
-          "status": "complete",
-          "summary": "Available",
+          "status": "pending-evidence",
+          "summary": "Evidence Algorithm Pending",
           "fields": [
             {
               "label": "Gonadotropin selection algorithm",
-              "value": "Active",
+              "value": "Evidence Pending",
               "present": true
             },
             {
               "label": "Selected medication (algorithm)",
-              "value": "Highly purified hMG (menotropins)",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Medication type (algorithm)",
-              "value": "Human menopausal gonadotropin",
-              "present": true
+              "value": "Not recorded",
+              "present": false
             },
             {
               "label": "Selection status",
-              "value": "Available",
+              "value": "Not yet available",
               "present": true
             },
             {
               "label": "Primary recommendation",
-              "value": "Highly purified hMG (hp-hMG) is recommended as a preferred preparation for women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR). Provides dual FSH and LH/hCG activity in a single preparation. Recombinant FSH with r-hLH or fixed combination (2:1) is an equally recommended alternative (ESHRE 2025 Rec 25, 29, 30).",
+              "value": "Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -30342,7 +30366,8 @@
               ],
               "emptyLabel": "No previous stimulation cycle recorded."
             }
-          ]
+          ],
+          "pendingNote": "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
         },
         {
           "id": "consort-dose",
@@ -30754,6 +30779,7 @@
                 "Trigger data surface: LH",
                 "Trigger data surface: Progesterone",
                 "Trigger data surface: Endometrium",
+                "Trigger data surface: Protocol",
                 "Freeze-all data surface: Progesterone (latest)",
                 "Freeze-all data surface: Endometrial thickness",
                 "Day 7: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -32075,17 +32101,23 @@
         {
           "id": "missing-cycle-5",
           "kind": "missing",
-          "label": "Freeze-all data surface: Progesterone (latest)",
+          "label": "Trigger data surface: Protocol",
           "detail": "Required by the cycle completion data surface."
         },
         {
           "id": "missing-cycle-6",
           "kind": "missing",
-          "label": "Freeze-all data surface: Endometrial thickness",
+          "label": "Freeze-all data surface: Progesterone (latest)",
           "detail": "Required by the cycle completion data surface."
         },
         {
           "id": "missing-cycle-7",
+          "kind": "missing",
+          "label": "Freeze-all data surface: Endometrial thickness",
+          "detail": "Required by the cycle completion data surface."
+        },
+        {
+          "id": "missing-cycle-8",
           "kind": "missing",
           "label": "Day 7: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness",
           "detail": "Required by the cycle completion data surface."
@@ -32384,7 +32416,7 @@
             "Ultrasound findings: AFC 8"
           ],
           "reasoning": [
-            "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile."
+            "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only."
           ],
           "evidence": [
             "eshre-2025-ovarian-stimulation-update",
@@ -32411,19 +32443,20 @@
             "Bologna assessment: Bologna criteria not fulfilled",
             "Ovarian reserve: normal",
             "Ovarian response prediction: Suboptimal Response",
-            "Protocol recommendation: gnrh-antagonist",
             "Previous IVF cycles: 1 cycle record(s)",
             "Previous stimulation outcomes: Not recorded"
           ],
           "reasoning": [
-            "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve."
+            "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
           ],
           "evidence": [
             "eshre-2025-ovarian-stimulation-update",
             "poseidon-2016-alviggi",
             "asrm-2016-ohss-prevention"
           ],
-          "unavailable": [],
+          "unavailable": [
+            "Protocol recommendation"
+          ],
           "inactive": [
             "Medication selection rules",
             "Indication and contraindication tables"
@@ -32528,6 +32561,7 @@
             "Trigger data surface: LH",
             "Trigger data surface: Progesterone",
             "Trigger data surface: Endometrium",
+            "Trigger data surface: Protocol",
             "Freeze-all data surface: Progesterone (latest)",
             "Freeze-all data surface: Endometrial thickness",
             "Day 7: Follicle count, Follicles ≥ 14 mm, Follicles ≥ 17 mm, Endometrial thickness"
@@ -32644,9 +32678,9 @@
           {
             "id": "clinical-decisions",
             "label": "Clinical Decisions",
-            "complete": 3,
+            "complete": 1,
             "total": 3,
-            "percent": 100,
+            "percent": 33,
             "detail": "Protocol, gonadotropin and starting-dose rules activate once the published tables are transcribed into the Evidence Library."
           },
           {
@@ -32663,7 +32697,7 @@
             "complete": 0,
             "total": 3,
             "percent": 0,
-            "detail": "Trigger, OHSS and freeze-all algorithms are locked. 8 outstanding monitoring item(s)."
+            "detail": "Trigger, OHSS and freeze-all algorithms are locked. 9 outstanding monitoring item(s)."
           },
           {
             "id": "reporting",
@@ -35638,14 +35672,14 @@
           {
             "id": "protocol",
             "label": "Protocol",
-            "value": "Protocol recommendation algorithm: Evidence Pending",
+            "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
             "available": false,
             "detail": "Baseline ovarian reserve markers (AMH, AFC) or patient age are required to evaluate an evidence-based protocol recommendation."
           },
           {
             "id": "gonadotropin",
             "label": "Gonadotropin",
-            "value": "Gonadotropin selection algorithm: Evidence Pending",
+            "value": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
             "available": false,
             "detail": "Insufficient clinical reserve data to evaluate gonadotropin preparation selection."
           },
@@ -35694,8 +35728,8 @@
           "evidenceStatus": "Descriptive prediction. Any difference from the observed response is arithmetic only and does not imply under- or over-response.",
           "available": false
         },
-        "currentProtocol": "Protocol recommendation algorithm: Evidence Pending",
-        "currentGonadotropin": "Gonadotropin selection algorithm: Evidence Pending",
+        "currentProtocol": "Not selected — no recommendation for this profile (Physician Decision Pending)",
+        "currentGonadotropin": "Not selected — no preferred preparation for this profile (Physician Decision Pending)",
         "safetyMarkers": []
       },
       "visits": [],
@@ -35987,7 +36021,7 @@
         {
           "id": "protocol",
           "label": "Protocol (entered)",
-          "value": "Protocol recommendation algorithm: Evidence Pending",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "available": false
         },
         {
@@ -36229,6 +36263,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": false,
         "historical": [
           {
             "id": "previous-ohss",
@@ -36311,8 +36346,8 @@
           }
         ],
         "documentedMarkers": [],
-        "status": "Low OHSS Risk — Standard Stimulation Profile",
-        "statusDetail": "Ovarian response and hormone levels within safe physiological boundaries (Peak E2 < 2,500 pg/mL and < 14 follicles ≥ 10 mm). Low hyperstimulation risk.",
+        "status": "OHSS Risk Not Assessable — Current Monitoring Data Missing",
+        "statusDetail": "No monitoring visit has been recorded for this cycle. OHSS risk cannot be stratified until estradiol and the follicle count (≥ 10 mm) are entered; the absence of data is not evidence of low risk.",
         "requiredEvidence": [
           "ASRM 2016 OHSS prevention — the oestradiol and follicle-count risk thresholds table.",
           "ASRM / ESHRE OHSS severity classification table (mild / moderate / severe criteria).",
@@ -36333,7 +36368,7 @@
         "monitoring": "No monitoring visit recorded.",
         "follicular": "No ultrasound recorded.",
         "hormone": "No hormone value recorded.",
-        "safety": "No monitoring visit recorded. Low OHSS Risk — Standard Stimulation Profile. Assessment pending — no monitoring data recorded.",
+        "safety": "No monitoring visit recorded. OHSS Risk Not Assessable — Current Monitoring Data Missing. Assessment pending — no monitoring data recorded.",
         "outstanding": [
           "Trigger data surface: Largest follicle",
           "Trigger data surface: Follicles ≥ 14 mm",
@@ -36496,7 +36531,7 @@
             {
               "id": "protocol",
               "label": "Protocol",
-              "value": "Protocol recommendation algorithm: Evidence Pending",
+              "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
               "present": true
             },
             {
@@ -36555,7 +36590,7 @@
         {
           "id": "protocol",
           "label": "Protocol",
-          "value": "Protocol recommendation algorithm: Evidence Pending",
+          "value": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "present": true
         },
         {
@@ -36856,7 +36891,7 @@
         {
           "id": "ohss-panel",
           "label": "OHSS panel status",
-          "value": "Low OHSS Risk — Standard Stimulation Profile",
+          "value": "OHSS Risk Not Assessable — Current Monitoring Data Missing",
           "present": true,
           "detail": "Imported from the Cycle Completion & Safety Engine. No OHSS grade, threshold or treatment is produced here."
         }
@@ -36921,7 +36956,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Recommended Standard Option: Safe for patients with controlled OHSS risk planning fresh embryo transfer.",
           "validatedPopulation": "Normal and expected poor ovarian responders with low OHSS risk (peak E2 < 3,000 pg/mL, < 15 follicles ≥ 11 mm) undergoing fresh embryo transfer.",
-          "currentPatient": "Protocol recommendation algorithm: Evidence Pending",
+          "currentPatient": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -37004,7 +37039,7 @@
           "applicability": "MATCH",
           "applicabilityDetail": "Eligible: Patient is in a GnRH Antagonist protocol. Indicated for elective freeze-all or PGT-A cycles.",
           "validatedPopulation": "Predicted high responders, PCOS patients, patients with peak E2 > 3,500 pg/mL or ≥ 18–20 follicles ≥ 11 mm, or planned elective freeze-all / PGT cycles.",
-          "currentPatient": "Protocol recommendation algorithm: Evidence Pending",
+          "currentPatient": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Pituitary suppression protocol",
             "Largest follicle diameter",
@@ -37085,7 +37120,7 @@
           "applicability": "PARTIAL MATCH",
           "applicabilityDetail": "Alternative Option: Suitable for Antagonist cycles where fresh transfer with enhanced nuclear maturation is desired.",
           "validatedPopulation": "Normal responders in GnRH antagonist protocol planning fresh transfer, or patients with previous low oocyte maturation rate (MII < 60%), POSEIDON groups, or poor responder cohorts.",
-          "currentPatient": "Protocol recommendation algorithm: Evidence Pending",
+          "currentPatient": "Not selected — no recommendation for this profile (Physician Decision Pending)",
           "requiredData": [
             "Largest follicle diameter",
             "Follicles ≥ 17 mm",
@@ -37113,7 +37148,7 @@
         "statusLabel": "STIMULATION ONGOING",
         "algorithmStatus": "ACTIVE",
         "headline": "Follicular cohort under 14 mm. Continue stimulation and re-evaluate in 48–72 hours.",
-        "explanation": "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+        "explanation": "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded.",
         "follicularSummary": "No follicular measurement recorded.",
         "hormonalSummary": "Estradiol (E2) Not recorded · LH Not recorded · Progesterone (P4) Not recorded",
         "endometrialSummary": "Not recorded (Not documented)",
@@ -37252,9 +37287,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Continue stimulation (lead follicle < 14 mm). Re-evaluate in 48–72 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Recombinant hCG Trigger (Standard Maturation & Fresh Transfer Protocol)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (no monitoring visit recorded).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -38683,7 +38718,7 @@
             },
             {
               "label": "OHSS assessment",
-              "value": "Low OHSS Risk — Standard Stimulation Profile — Evidence Algorithm Pending",
+              "value": "OHSS Risk Not Assessable — Current Monitoring Data Missing — Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -38716,7 +38751,7 @@
             {
               "title": "Safety summary",
               "items": [
-                "No monitoring visit recorded. Low OHSS Risk — Standard Stimulation Profile. Assessment pending — no monitoring data recorded."
+                "No monitoring visit recorded. OHSS Risk Not Assessable — Current Monitoring Data Missing. Assessment pending — no monitoring data recorded."
               ]
             },
             {

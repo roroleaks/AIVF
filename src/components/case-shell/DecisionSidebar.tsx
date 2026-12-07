@@ -234,9 +234,12 @@ export function DecisionSidebar({
                     {t("plan.protocolTitle")}
                   </span>
                   <p className="font-medium text-foreground text-[11px] mt-0.5">
-                    {derived.protocol.recommendation?.primary === "gnrh-antagonist"
-                      ? "GnRH Antagonist Protocol recommended for optimal cycle flexibility and reduced OHSS risk."
-                      : "GnRH Agonist protocol selected based on baseline clinical evaluation."}
+                    {derived.protocol.recommendation?.status !== "available"
+                      ? (derived.protocol.recommendation?.message ??
+                        "No protocol recommendation available.")
+                      : derived.protocol.recommendation?.primary === "gnrh-antagonist"
+                        ? "GnRH Antagonist Protocol recommended for optimal cycle flexibility and reduced OHSS risk."
+                        : "GnRH Agonist protocol selected based on baseline clinical evaluation."}
                   </p>
                 </div>
                 <div className="pt-2 border-t border-border/40">

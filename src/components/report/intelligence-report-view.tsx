@@ -142,15 +142,16 @@ export function ReportActions({ report }: { report: IntelligenceReport }) {
 /* ------------------------------------------------------- quality control */
 
 export function QualityControlCard({ report }: { report: IntelligenceReport }) {
+  const qualityIssues = report.qualityIssues;
   const grouped = useMemo(() => {
-    const map = new Map<string, typeof report.qualityIssues>();
-    for (const issue of report.qualityIssues) {
+    const map = new Map<string, typeof qualityIssues>();
+    for (const issue of qualityIssues) {
       const arr = map.get(issue.kind) ?? [];
       arr.push(issue);
       map.set(issue.kind, arr);
     }
     return Array.from(map.entries());
-  }, [report.qualityIssues]);
+  }, [qualityIssues]);
 
   return (
     <section className="min-w-0 rounded-2xl border border-border/70 bg-card p-6 shadow-soft">

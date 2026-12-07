@@ -1022,6 +1022,18 @@ export function buildTriggerAssessment(
       "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)";
   }
 
+  // Never surface a trigger agent or dose beside an incomplete-safety status:
+  // without current cohort, E2 and developing-follicle data the OHSS branch
+  // cannot be evaluated, so any "primary recommendation" would be unfounded.
+  if (safetyStatus === "SAFETY DATA INCOMPLETE") {
+    const missing = !latest
+      ? "no monitoring visit recorded"
+      : safetyDataMissing.map((i) => i.label).join(", ");
+    triggerTypeStatus = `Trigger agent: Not produced — required safety data incomplete (${missing}).`;
+    triggerDoseStatus =
+      "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.";
+  }
+
   const options: TriggerOptionAssessment[] = triggerRules.map((rule) => {
     const active = rule.activationStatus === "ACTIVE";
     let applicability: TriggerApplicability = "MATCH";
@@ -1167,7 +1179,9 @@ export function buildTriggerAssessment(
         ? "Lead follicle has reached 14–16 mm. Standard growth rate is 1.5–2 mm/day; re-evaluate in 24–48 hours."
         : "Follicular cohort under 14 mm. Continue stimulation and re-evaluate in 48–72 hours.",
     explanation:
-      "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+      safetyStatus === "SAFETY DATA INCOMPLETE"
+        ? "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded."
+        : "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
     follicularSummary: latest
       ? `Day ${latest.day}: ${latest.follicleCount ?? "—"} follicle(s), largest ${latest.largestFollicle ?? "—"} mm, ≥17 mm: ${latest.follicles17 ?? "—"}.`
       : "No follicular measurement recorded.",

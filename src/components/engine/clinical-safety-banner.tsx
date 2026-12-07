@@ -202,3 +202,68 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
     </div>
   );
 }
+
+/**
+ * STATE C renderer. The module's algorithm is loaded, but no transcribed rule
+ * selects a single option for THIS patient's profile (e.g. options are rated
+ * equally, or the subgroup is not covered). Shown instead of any green
+ * "recommended" surface so a leading category is never read as a prescription.
+ */
+export function NoRecommendationNotice({
+  title,
+  message,
+  options,
+  optionsLabel,
+  className,
+}: {
+  title: string;
+  message: string;
+  options?: string[];
+  optionsLabel?: string | undefined;
+  className?: string;
+}) {
+  return (
+    <section
+      role="note"
+      aria-label={title}
+      className={cn(
+        "rounded-2xl border border-dashed border-amber-500/50 bg-amber-500/5 p-4",
+        className,
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
+          <Lock className="size-4" />
+        </span>
+        <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-300">{title}</h3>
+        <Badge
+          variant="outline"
+          className="ml-auto rounded-full border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+        >
+          Not a recommendation
+        </Badge>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-foreground/80">{message}</p>
+      {options && options.length > 0 && (
+        <div className="mt-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+            {optionsLabel ?? "Options for physician review (not ranked)"}
+          </p>
+          <ul className="mt-1.5 flex flex-wrap gap-1.5">
+            {options.map((o) => (
+              <li
+                key={o}
+                className="rounded-lg border border-border/70 bg-background px-2.5 py-1 text-xs"
+              >
+                {o}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="mt-3 text-[11px] font-medium text-foreground/70">
+        Physician decision required — record the selection in the decision panel.
+      </p>
+    </section>
+  );
+}

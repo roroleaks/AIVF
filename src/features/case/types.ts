@@ -20,7 +20,7 @@ import type { TriggerResult } from "@/lib/engine/trigger";
 export type CaseLifecycleStatus =
   "Intake" | "Planning" | "Monitoring" | "Trigger" | "Pickup" | "Closure" | "Signed";
 
-export type OHSSRiskCategory = "low" | "moderate" | "high" | "critical";
+export type OHSSRiskCategory = "not-assessable" | "low" | "moderate" | "high" | "critical";
 
 export interface CaseDerivedOutputs {
   poseidon: PoseidonResult;
