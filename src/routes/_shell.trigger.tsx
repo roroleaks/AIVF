@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Activity, BookOpen, ClipboardList, LayoutGrid, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
 import { GuidelineRecommendationsPanel } from "@/components/engine/guideline-panel";
 import { derivePopulationTags } from "@/lib/engine/guideline-context";
 import { ClinicalSafetyBanner } from "@/components/engine/clinical-safety-banner";
@@ -135,51 +137,72 @@ function TriggerPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 6 of 8 · Trigger Strategy"
-        title="6. Trigger Decision & Final Oocyte Maturation"
-        description="Stage 6 of the clinical workflow: Evaluates pre-ovulatory trigger criteria (lead follicle ≥ 17–18 mm), trigger drug selection (rhCG vs GnRH agonist vs dual trigger), and 36-hour retrieval timing."
+        eyebrow="Stage 6 of 8"
+        title="Trigger decision"
+        description="Readiness for final oocyte maturation, safety data and trigger options."
       />
 
       <WorkflowStepper currentStage={6} className="my-4" />
 
-      <ClinicalSafetyBanner />
+      <PageTabs
+        tabs={[
+          { id: "overview", label: "Overview", icon: LayoutGrid },
+          { id: "measurements", label: "Measurements", icon: Activity },
+          { id: "data", label: "Cycle & data", icon: ClipboardList },
+          { id: "options", label: "Options & evidence", icon: BookOpen },
+          { id: "decision", label: "Decision", icon: ShieldCheck },
+        ]}
+      >
+        <TabPanel id="overview">
+          <ClinicalSafetyBanner />
+          <TriggerReadinessCard result={result} />
+          <TriggerSafetyCard result={result} />
+          <TriggerAlertsCard result={result} />
+        </TabPanel>
 
-      <div className="grid gap-4">
-        <TriggerReadinessCard result={result} />
-        <TriggerContextCard groups={result.patientContext} />
-        <TriggerCycleStatusCard result={result} />
-        <TriggerFollicularCard result={result} />
-        <TriggerHormonalCard result={result} />
-        <TriggerEndometrialCard result={result} />
-        <TriggerCompletenessCard result={result} />
-        <TriggerSafetyCard result={result} />
-        <TriggerOptionsCard result={result} />
-        <TriggerDecisionCard
-          result={result}
-          decision={decision}
-          audit={audit}
-          onSave={(d) => {
-            save(d);
-            logAudit({
-              user: d.decidedBy,
-              patient: patientName,
-              moduleId: "trigger-strategy",
-              moduleName: "Trigger Decision & Safety Engine",
-              action: "physician-decision",
-              version: result.version,
-              detail: triggerDecisionSummary(d),
-            });
-          }}
-          onClear={clear}
-        />
-        <TriggerAlertsCard result={result} />
-        <TriggerGapsCard result={result} />
-        <TriggerGuardrailCard result={result} />
-        <GuidelineRecommendationsPanel
-          module="trigger-recommendation"
-          populations={guidelinePopulations}
-        />
-      </div>
+        <TabPanel id="measurements">
+          <TriggerFollicularCard result={result} />
+          <TriggerHormonalCard result={result} />
+          <TriggerEndometrialCard result={result} />
+        </TabPanel>
+
+        <TabPanel id="data">
+          <TriggerContextCard groups={result.patientContext} />
+          <TriggerCycleStatusCard result={result} />
+          <TriggerCompletenessCard result={result} />
+          <TriggerGapsCard result={result} />
+        </TabPanel>
+
+        <TabPanel id="options">
+          <TriggerOptionsCard result={result} />
+          <TriggerGuardrailCard result={result} />
+          <GuidelineRecommendationsPanel
+            module="trigger-recommendation"
+            populations={guidelinePopulations}
+          />
+        </TabPanel>
+
+        <TabPanel id="decision">
+          <TriggerDecisionCard
+            result={result}
+            decision={decision}
+            audit={audit}
+            onSave={(d) => {
+              save(d);
+              logAudit({
+                user: d.decidedBy,
+                patient: patientName,
+                moduleId: "trigger-strategy",
+                moduleName: "Trigger Decision & Safety Engine",
+                action: "physician-decision",
+                version: result.version,
+                detail: triggerDecisionSummary(d),
+              });
+            }}
+            onClear={clear}
+          />
+        </TabPanel>
+      </PageTabs>
     </>
   );
 }

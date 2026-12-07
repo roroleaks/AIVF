@@ -151,7 +151,7 @@ export function ProtocolRecommendationCard({ result }: { result: ProtocolRecomme
               : algorithmStatusTone[gate.status],
           )}
         >
-          {noPatientRecommendation ? "No recommendation for this profile" : gate.statusLabel}
+          {noPatientRecommendation ? "No recommendation" : gate.statusLabel}
         </Badge>
       }
     >
@@ -496,18 +496,18 @@ export function ProtocolActions({ result }: { result: ProtocolRecommendationResu
     }
   };
   return (
-    <div className="flex flex-wrap gap-2 print:hidden">
+    <>
+      <Button size="sm" variant="outline" onClick={copy}>
+        {copied ? <Check className="size-4" /> : <ClipboardCopy className="size-4" />}
+        {copied ? "Copied" : "Copy to report"}
+      </Button>
       <Button size="sm" variant="outline" onClick={() => window.print()}>
         <Printer className="size-4" /> Print
       </Button>
       <Button size="sm" variant="outline" onClick={() => window.print()}>
         <FileDown className="size-4" /> Export PDF
       </Button>
-      <Button size="sm" onClick={copy}>
-        {copied ? <Check className="size-4" /> : <ClipboardCopy className="size-4" />}
-        {copied ? "Copied" : "Copy to report"}
-      </Button>
-    </div>
+    </>
   );
 }
 

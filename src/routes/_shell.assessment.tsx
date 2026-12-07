@@ -118,8 +118,8 @@ function Assessment() {
     <>
       <PageHeader
         eyebrow={`Stage 1 of 8 · Step ${current + 1} of ${steps.length}`}
-        title="1. Patient Assessment & Clinical Intake"
-        description="Stage 1 of the clinical workflow: Complete structured intake covering demographics, history, ovarian reserve, ultrasound folliculometry and prior ART cycles."
+        title="Patient assessment"
+        description="Structured intake: history, ovarian reserve, ultrasound and previous cycles."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex">

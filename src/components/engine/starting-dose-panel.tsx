@@ -1,3 +1,4 @@
+import { TabPanel } from "@/components/layout/page-tabs";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -35,11 +36,7 @@ import {
   type StartingDoseDecisionKind,
 } from "@/lib/engine/starting-dose-store";
 import { algorithmStatusTone } from "@/lib/engine/algorithm-status";
-import {
-  ClinicalSafetyBanner,
-  HistoricalBadge,
-  HistoricalValueNote,
-} from "@/components/engine/clinical-safety-banner";
+import { HistoricalBadge, HistoricalValueNote } from "@/components/engine/clinical-safety-banner";
 
 function Card({
   icon: Icon,
@@ -414,285 +411,307 @@ export function StartingDoseActions({ result }: { result: StartingDoseResult }) 
 export function StartingDoseSection({ result }: { result: StartingDoseResult }) {
   return (
     <div className="space-y-5">
-      <ClinicalSafetyBanner />
-
-      {/* 1 — Dose output */}
-      <Card
-        icon={Syringe}
-        title="Starting gonadotropin dose"
-        id="starting-dose-output"
-        badge={
-          <Badge
-            variant="outline"
-            className={cn(
-              "rounded-full text-[10px] uppercase tracking-wide",
-              doseStateTone[result.state],
+      <TabPanel id="overview">
+        {/* 1 — Dose output */}
+        <Card
+          icon={Syringe}
+          title="Starting gonadotropin dose"
+          id="starting-dose-output"
+          badge={
+            <Badge
+              variant="outline"
+              className={cn(
+                "rounded-full text-[10px] uppercase tracking-wide",
+                doseStateTone[result.state],
+              )}
+            >
+              {result.stateLabel}
+            </Badge>
+          }
+        >
+          <div className="rounded-xl border border-border/70 bg-background/60 p-5 text-center">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Starting dose
+            </p>
+            <p className="mt-2 text-3xl font-semibold tracking-tight">
+              {result.dose === null ? "NOT CALCULATED" : `${result.dose} ${result.doseUnit ?? ""}`}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">{result.stateExplanation}</p>
+            {result.dose === null && (
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+                <Lock className="size-3.5" /> Evidence algorithm pending
+              </p>
             )}
-          >
-            {result.stateLabel}
-          </Badge>
-        }
-      >
-        <div className="rounded-xl border border-border/70 bg-background/60 p-5 text-center">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Starting dose</p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight">
-            {result.dose === null ? "NOT CALCULATED" : `${result.dose} ${result.doseUnit ?? ""}`}
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">{result.stateExplanation}</p>
-          {result.dose === null && (
-            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
-              <Lock className="size-3.5" /> Evidence algorithm pending
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">{result.note}</p>
+        </Card>
+      </TabPanel>
+
+      <TabPanel id="overview">
+        {/* 2 — Current treatment context */}
+        <Card icon={UserRound} title="Current treatment context">
+          <div className="grid gap-1">
+            <Row label="Selected protocol" value={result.currentTreatment.protocolName} />
+            <Row label="Protocol evidence status" value={result.currentTreatment.protocolStatus} />
+            <Row label="Protocol decision" value={result.currentTreatment.protocolDecisionStatus} />
+            <Row
+              label="Selected gonadotropin"
+              value={result.currentTreatment.gonadotropinName ?? "Not selected"}
+            />
+            <Row label="Gonadotropin decision" value={result.currentTreatment.gonadotropinStatus} />
+          </div>
+          {result.currentTreatment.blockingMessage && (
+            <p className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
+              <AlertTriangle className="size-3.5" />
+              {result.currentTreatment.blockingMessage}
+              <Link to="/gonadotropins" className="text-primary underline-offset-2 hover:underline">
+                Open Gonadotropin Selection Engine
+              </Link>
             </p>
           )}
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">{result.note}</p>
-      </Card>
+        </Card>
+      </TabPanel>
 
-      {/* 2 — Current treatment context */}
-      <Card icon={UserRound} title="Current treatment context">
-        <div className="grid gap-1">
-          <Row label="Selected protocol" value={result.currentTreatment.protocolName} />
-          <Row label="Protocol evidence status" value={result.currentTreatment.protocolStatus} />
-          <Row label="Protocol decision" value={result.currentTreatment.protocolDecisionStatus} />
-          <Row
-            label="Selected gonadotropin"
-            value={result.currentTreatment.gonadotropinName ?? "Not selected"}
-          />
-          <Row label="Gonadotropin decision" value={result.currentTreatment.gonadotropinStatus} />
-        </div>
-        {result.currentTreatment.blockingMessage && (
-          <p className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
-            <AlertTriangle className="size-3.5" />
-            {result.currentTreatment.blockingMessage}
-            <Link to="/gonadotropins" className="text-primary underline-offset-2 hover:underline">
-              Open Gonadotropin Selection Engine
-            </Link>
-          </p>
-        )}
-      </Card>
-
-      {/* 3 — Patient data */}
-      <Card icon={ClipboardList} title="Patient data used by dosing algorithms">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {result.contextGroups.map((g) => (
-            <div key={g.id} className="rounded-xl border border-border/60 bg-background/60 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold">{g.title}</h3>
-                <span className="text-[11px] text-muted-foreground">
-                  {g.recorded}/{g.total}
-                </span>
-              </div>
-              <div className="mt-2 grid gap-1">
-                {g.items.map((it) => (
-                  <div key={it.id} className="flex items-start justify-between gap-3 text-xs">
-                    <span className="text-muted-foreground">{it.label}</span>
-                    <span
-                      className={cn(
-                        "text-right font-medium",
-                        !it.present && "text-muted-foreground",
-                      )}
-                    >
-                      {it.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
-
-      {/* 4 — Algorithm review */}
-      <Card icon={FlaskConical} title="Validated dosing algorithms — patient applicability">
-        <div className="space-y-4">
-          {result.algorithms.map((a) => (
-            <AlgorithmCard key={a.id} a={a} />
-          ))}
-        </div>
-      </Card>
-
-      {/* 5 — Evidence-reported doses */}
-      <Card icon={BookOpen} title="Evidence-reported starting doses">
-        {result.evidenceReportedDoses.length === 0 ? (
-          <p className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground">
-            {result.evidenceReportedNote}
-          </p>
-        ) : (
-          <div className="space-y-3">
-            {result.evidenceReportedDoses.map((d) => (
-              <article
-                key={d.id}
-                className="rounded-xl border border-border/70 bg-background/60 p-4 text-sm"
-              >
-                <h3 className="font-semibold">{d.source}</h3>
-                <Row label="Population" value={d.population} />
-                <Row label="Gonadotropin" value={d.gonadotropin} />
-                <Row label="Reported range" value={d.range} />
-                <Row label="Study design" value={d.studyDesign} />
-                <Row label="Outcome" value={d.outcome} />
-                <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                  {d.limitations.map((l, idx) => (
-                    <li key={`${d.id}-lim-${idx}`}>• {l}</li>
+      <TabPanel id="patient">
+        {/* 3 — Patient data */}
+        <Card icon={ClipboardList} title="Patient data used by dosing algorithms">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {result.contextGroups.map((g) => (
+              <div key={g.id} className="rounded-xl border border-border/60 bg-background/60 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold">{g.title}</h3>
+                  <span className="text-[11px] text-muted-foreground">
+                    {g.recorded}/{g.total}
+                  </span>
+                </div>
+                <div className="mt-2 grid gap-1">
+                  {g.items.map((it) => (
+                    <div key={it.id} className="flex items-start justify-between gap-3 text-xs">
+                      <span className="text-muted-foreground">{it.label}</span>
+                      <span
+                        className={cn(
+                          "text-right font-medium",
+                          !it.present && "text-muted-foreground",
+                        )}
+                      >
+                        {it.value}
+                      </span>
+                    </div>
                   ))}
-                </ul>
-              </article>
+                </div>
+              </div>
             ))}
           </div>
-        )}
-      </Card>
+        </Card>
+      </TabPanel>
 
-      {/* 6 — Historical doses */}
-      <Card icon={History} title="Previous stimulation doses" badge={<HistoricalBadge />}>
-        <HistoricalValueNote />
-        {result.historicalDoses.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">{result.historicalNote}</p>
-        ) : (
-          <>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[860px] text-left text-xs">
-                <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  <tr>
-                    <th className="py-2 pr-3">Cycle</th>
-                    <th className="py-2 pr-3">Protocol</th>
-                    <th className="py-2 pr-3">Gonadotropin</th>
-                    <th className="py-2 pr-3">Starting dose</th>
-                    <th className="py-2 pr-3">Max dose</th>
-                    <th className="py-2 pr-3">Total dose</th>
-                    <th className="py-2 pr-3">Duration</th>
-                    <th className="py-2 pr-3">Oocytes</th>
-                    <th className="py-2 pr-3">MII</th>
-                    <th className="py-2 pr-3">Blastocysts</th>
-                    <th className="py-2 pr-3">OHSS</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.historicalDoses.map((h) => (
-                    <tr key={h.id} className="border-t border-border/50">
-                      <td className="py-2 pr-3 font-medium">{h.label}</td>
-                      <td className="py-2 pr-3">{h.protocol}</td>
-                      <td className="py-2 pr-3">{h.gonadotropin}</td>
-                      <td className="py-2 pr-3">{h.startingDose}</td>
-                      <td className="py-2 pr-3">{h.maxDose}</td>
-                      <td className="py-2 pr-3">{h.totalDose}</td>
-                      <td className="py-2 pr-3">{h.duration}</td>
-                      <td className="py-2 pr-3">{h.retrieved}</td>
-                      <td className="py-2 pr-3">{h.mii}</td>
-                      <td className="py-2 pr-3">{h.blastocysts}</td>
-                      <td className="py-2 pr-3">{h.ohss}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      <TabPanel id="evidence">
+        {/* 4 — Algorithm review */}
+        <Card icon={FlaskConical} title="Validated dosing algorithms — patient applicability">
+          <div className="space-y-4">
+            {result.algorithms.map((a) => (
+              <AlgorithmCard key={a.id} a={a} />
+            ))}
+          </div>
+        </Card>
+      </TabPanel>
+
+      <TabPanel id="evidence">
+        {/* 5 — Evidence-reported doses */}
+        <Card icon={BookOpen} title="Evidence-reported starting doses">
+          {result.evidenceReportedDoses.length === 0 ? (
+            <p className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs text-muted-foreground">
+              {result.evidenceReportedNote}
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {result.evidenceReportedDoses.map((d) => (
+                <article
+                  key={d.id}
+                  className="rounded-xl border border-border/70 bg-background/60 p-4 text-sm"
+                >
+                  <h3 className="font-semibold">{d.source}</h3>
+                  <Row label="Population" value={d.population} />
+                  <Row label="Gonadotropin" value={d.gonadotropin} />
+                  <Row label="Reported range" value={d.range} />
+                  <Row label="Study design" value={d.studyDesign} />
+                  <Row label="Outcome" value={d.outcome} />
+                  <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                    {d.limitations.map((l, idx) => (
+                      <li key={`${d.id}-lim-${idx}`}>• {l}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">{result.historicalNote}</p>
-          </>
-        )}
-      </Card>
+          )}
+        </Card>
+      </TabPanel>
 
-      {/* 7 — CONSORT firewall */}
-      <Card
-        icon={Lock}
-        title="CONSORT firewall"
-        badge={
-          <Badge
-            variant="outline"
-            className={cn(
-              "rounded-full text-[10px] uppercase",
-              algorithmStatusTone[result.consortFirewall.status],
-            )}
-          >
-            {result.consortFirewall.statusLabel}
-          </Badge>
-        }
-      >
-        <div className="grid gap-1">
-          <Row
-            label="CONSORT framework identified"
-            value={result.consortFirewall.frameworkIdentified ? "Yes" : "No"}
-          />
-          <Row
-            label="CONSORT dose calculation active"
-            value={result.consortFirewall.doseCalculationActive ? "Yes" : "No"}
-          />
-          <Row label="CONSORT dose" value={result.consortFirewall.doseDisplay} />
-          <Row
-            label="Dose produced by this engine"
-            value={result.dose === null ? NOT_CALCULATED : String(result.dose)}
-          />
-        </div>
-        <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
-          {result.consortFirewall.statements.map((st, idx) => (
-            <li key={`consort-st-${idx}`}>• {st}</li>
-          ))}
-        </ul>
-        <div className="mt-3 rounded-lg border border-border/60 bg-muted/40 p-3">
-          <h4 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Missing CONSORT components
-          </h4>
-          <ul className="mt-1.5 space-y-1 text-xs text-muted-foreground">
-            {result.consortFirewall.missingComponents.map((c) => (
-              <li key={c.symbol}>
-                • <span className="font-semibold text-foreground">{c.symbol}</span> — {c.detail}
-              </li>
+      <TabPanel id="patient">
+        {/* 6 — Historical doses */}
+        <Card icon={History} title="Previous stimulation doses" badge={<HistoricalBadge />}>
+          <HistoricalValueNote />
+          {result.historicalDoses.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">{result.historicalNote}</p>
+          ) : (
+            <>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[860px] text-left text-xs">
+                  <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                    <tr>
+                      <th className="py-2 pr-3">Cycle</th>
+                      <th className="py-2 pr-3">Protocol</th>
+                      <th className="py-2 pr-3">Gonadotropin</th>
+                      <th className="py-2 pr-3">Starting dose</th>
+                      <th className="py-2 pr-3">Max dose</th>
+                      <th className="py-2 pr-3">Total dose</th>
+                      <th className="py-2 pr-3">Duration</th>
+                      <th className="py-2 pr-3">Oocytes</th>
+                      <th className="py-2 pr-3">MII</th>
+                      <th className="py-2 pr-3">Blastocysts</th>
+                      <th className="py-2 pr-3">OHSS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.historicalDoses.map((h) => (
+                      <tr key={h.id} className="border-t border-border/50">
+                        <td className="py-2 pr-3 font-medium">{h.label}</td>
+                        <td className="py-2 pr-3">{h.protocol}</td>
+                        <td className="py-2 pr-3">{h.gonadotropin}</td>
+                        <td className="py-2 pr-3">{h.startingDose}</td>
+                        <td className="py-2 pr-3">{h.maxDose}</td>
+                        <td className="py-2 pr-3">{h.totalDose}</td>
+                        <td className="py-2 pr-3">{h.duration}</td>
+                        <td className="py-2 pr-3">{h.retrieved}</td>
+                        <td className="py-2 pr-3">{h.mii}</td>
+                        <td className="py-2 pr-3">{h.blastocysts}</td>
+                        <td className="py-2 pr-3">{h.ohss}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">{result.historicalNote}</p>
+            </>
+          )}
+        </Card>
+      </TabPanel>
+
+      <TabPanel id="evidence">
+        {/* 7 — CONSORT firewall */}
+        <Card
+          icon={Lock}
+          title="CONSORT firewall"
+          badge={
+            <Badge
+              variant="outline"
+              className={cn(
+                "rounded-full text-[10px] uppercase",
+                algorithmStatusTone[result.consortFirewall.status],
+              )}
+            >
+              {result.consortFirewall.statusLabel}
+            </Badge>
+          }
+        >
+          <div className="grid gap-1">
+            <Row
+              label="CONSORT framework identified"
+              value={result.consortFirewall.frameworkIdentified ? "Yes" : "No"}
+            />
+            <Row
+              label="CONSORT dose calculation active"
+              value={result.consortFirewall.doseCalculationActive ? "Yes" : "No"}
+            />
+            <Row label="CONSORT dose" value={result.consortFirewall.doseDisplay} />
+            <Row
+              label="Dose produced by this engine"
+              value={result.dose === null ? NOT_CALCULATED : String(result.dose)}
+            />
+          </div>
+          <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
+            {result.consortFirewall.statements.map((st, idx) => (
+              <li key={`consort-st-${idx}`}>• {st}</li>
             ))}
           </ul>
-        </div>
-      </Card>
-
-      {/* 8 — Safety guardrails */}
-      <Card icon={ShieldCheck} title="Scope and safety guardrails">
-        <ul className="space-y-1.5 text-sm text-muted-foreground">
-          {result.safetyGuardrails.map((g, idx) => (
-            <li key={`guard-${idx}`}>• {g}</li>
-          ))}
-        </ul>
-      </Card>
-
-      {/* 9 — Missing information */}
-      <Card icon={AlertTriangle} title="Missing information">
-        {result.missingInformation.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            All information tracked by this engine has been recorded.
-          </p>
-        ) : (
-          <div className="grid gap-3 md:grid-cols-2">
-            {result.missingInformation.map((g) => (
-              <div key={g.id} className="rounded-xl border border-border/60 bg-background/60 p-3">
-                <h3 className="text-sm font-semibold">{g.title}</h3>
-                <ul className="mt-2 space-y-1 text-xs">
-                  {g.items.map((it) => (
-                    <li key={it.id} className="flex items-center justify-between gap-2">
-                      <span className="text-muted-foreground">{it.label}</span>
-                      <Link
-                        to="/assessment"
-                        search={{ step: it.stepId }}
-                        className="text-primary underline-offset-2 hover:underline"
-                      >
-                        Add
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-3 rounded-lg border border-border/60 bg-muted/40 p-3">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              Missing CONSORT components
+            </h4>
+            <ul className="mt-1.5 space-y-1 text-xs text-muted-foreground">
+              {result.consortFirewall.missingComponents.map((c) => (
+                <li key={c.symbol}>
+                  • <span className="font-semibold text-foreground">{c.symbol}</span> — {c.detail}
+                </li>
+              ))}
+            </ul>
           </div>
-        )}
-      </Card>
+        </Card>
+      </TabPanel>
 
-      {/* 10 — Evidence limitations */}
-      <Card icon={BookOpen} title="Evidence limitations">
-        <ul className="space-y-1.5 text-sm text-muted-foreground">
-          {result.evidenceLimitations.map((l, idx) => (
-            <li key={`lim-${idx}`}>• {l}</li>
-          ))}
-        </ul>
-        <p className="mt-3 text-xs text-muted-foreground">{result.reportLanguage}</p>
-      </Card>
+      <TabPanel id="overview">
+        {/* 8 — Safety guardrails */}
+        <Card icon={ShieldCheck} title="Scope and safety guardrails">
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            {result.safetyGuardrails.map((g, idx) => (
+              <li key={`guard-${idx}`}>• {g}</li>
+            ))}
+          </ul>
+        </Card>
+      </TabPanel>
 
-      {/* 11 — Physician decision */}
-      <Card icon={Syringe} title="Physician starting-dose decision">
-        <DecisionForm result={result} />
-      </Card>
+      <TabPanel id="patient">
+        {/* 9 — Missing information */}
+        <Card icon={AlertTriangle} title="Missing information">
+          {result.missingInformation.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              All information tracked by this engine has been recorded.
+            </p>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {result.missingInformation.map((g) => (
+                <div key={g.id} className="rounded-xl border border-border/60 bg-background/60 p-3">
+                  <h3 className="text-sm font-semibold">{g.title}</h3>
+                  <ul className="mt-2 space-y-1 text-xs">
+                    {g.items.map((it) => (
+                      <li key={it.id} className="flex items-center justify-between gap-2">
+                        <span className="text-muted-foreground">{it.label}</span>
+                        <Link
+                          to="/assessment"
+                          search={{ step: it.stepId }}
+                          className="text-primary underline-offset-2 hover:underline"
+                        >
+                          Add
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+      </TabPanel>
+
+      <TabPanel id="evidence">
+        {/* 10 — Evidence limitations */}
+        <Card icon={BookOpen} title="Evidence limitations">
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            {result.evidenceLimitations.map((l, idx) => (
+              <li key={`lim-${idx}`}>• {l}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">{result.reportLanguage}</p>
+        </Card>
+      </TabPanel>
+
+      <TabPanel id="decision">
+        {/* 11 — Physician decision */}
+        <Card icon={Syringe} title="Physician starting-dose decision">
+          <DecisionForm result={result} />
+        </Card>
+      </TabPanel>
     </div>
   );
 }

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Users } from "lucide-react";
+import { BookOpen, Building2, FileText, LayoutGrid, Printer, ShieldCheck } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
+import { DataSourcePicker } from "@/components/layout/data-source-picker";
+import { MoreActions } from "@/components/layout/more-actions";
+import { PageTabs, TabPanel } from "@/components/layout/page-tabs";
 import { WorkflowStepper } from "@/components/workflow-stepper";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useAssessment } from "@/lib/assessment/use-assessment";
 import { usePatients } from "@/lib/assessment/patients";
@@ -33,7 +34,6 @@ import { logAudit } from "@/lib/engine/audit";
 import {
   INTELLIGENCE_REPORT_VERSION,
   buildIntelligenceReport,
-  evidenceLibraryVersion,
 } from "@/lib/report/intelligence-report";
 import {
   ApplicationStatusPanel,
@@ -283,101 +283,96 @@ function Reports() {
   return (
     <>
       <PageHeader
-        eyebrow="Workflow Stage 8 of 8 · Intelligence Synthesis"
-        title="8. IVF Clinical Intelligence Report"
-        description="Stage 8 of the clinical workflow: The unified, explainable 16-section output integrating patient assessment, POSEIDON, protocol recommendation, CONSORT dosing, monitoring kinetics, and cycle safety."
-        actions={<ReportActions report={report} />}
+        eyebrow="Stage 8 of 8"
+        title="Clinical report"
+        description="The combined, explainable report for the patient record."
+        actions={
+          <>
+            <DataSourcePicker records={records} selected={selected} onSelect={setSelected} />
+            <MoreActions>
+              <ReportActions report={report} />
+            </MoreActions>
+          </>
+        }
       />
 
       <WorkflowStepper currentStage={8} className="my-4" />
 
-      {records.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Users className="size-3.5" /> Data source
-          </span>
-          <Button
-            size="sm"
-            variant={selected === "draft" ? "default" : "outline"}
-            onClick={() => setSelected("draft")}
-          >
-            Current draft
-          </Button>
-          {records.slice(0, 8).map((r) => (
-            <Button
-              key={r.id}
-              size="sm"
-              variant={selected === r.id ? "default" : "outline"}
-              onClick={() => setSelected(r.id)}
-            >
-              {r.name}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Badge variant="outline" className="rounded-full">
-          Report v{INTELLIGENCE_REPORT_VERSION}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          Evidence Library {evidenceLibraryVersion()}
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          {report.applicationStatus.active.length} active module(s)
-        </Badge>
-        <Badge variant="outline" className="rounded-full">
-          {report.applicationStatus.framework.length} awaiting evidence
-        </Badge>
-      </div>
-
-      {!mounted ? (
-        <div className="h-64 animate-pulse rounded-2xl border border-border/70 bg-card" />
-      ) : (
-        <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-          <header className="min-w-0 rounded-2xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
-              <div className="flex min-w-0 items-center gap-4">
-                <span className="grid size-14 shrink-0 place-items-center rounded-xl border border-dashed border-border bg-muted/50 text-muted-foreground">
-                  <Building2 className="size-6" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-lg font-semibold">Clinic Name</p>
-                  <p className="text-xs text-muted-foreground">Clinic branding placeholder</p>
+      <PageTabs
+        tabs={[
+          { id: "summary", label: "Summary", icon: LayoutGrid, badge: report.qualityIssues.length },
+          {
+            id: "sections",
+            label: "Clinical sections",
+            icon: FileText,
+            badge: report.sections.length,
+          },
+          { id: "cycles", label: "Cycles & evidence", icon: BookOpen },
+          { id: "audit", label: "Explanation & audit", icon: ShieldCheck },
+          {
+            id: "full",
+            label: "Full report",
+            icon: Printer,
+            hint: "Everything on one page — use this view to print or save as PDF.",
+          },
+        ]}
+      >
+        {!mounted ? (
+          <div className="h-64 animate-pulse rounded-2xl border border-border/70 bg-card" />
+        ) : (
+          <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+            <header className="min-w-0 rounded-2xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-xl border border-dashed border-border bg-muted/50 text-muted-foreground">
+                    <Building2 className="size-6" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-lg font-semibold">Clinic Name</p>
+                    <p className="text-xs text-muted-foreground">Clinic branding placeholder</p>
+                  </div>
+                </div>
+                <div className="shrink-0 text-right text-xs text-muted-foreground">
+                  <p className="font-semibold text-foreground">Consultant</p>
+                  <p>{report.audit.user}</p>
+                  <p>
+                    {report.audit.date} · {report.audit.time}
+                  </p>
                 </div>
               </div>
-              <div className="shrink-0 text-right text-xs text-muted-foreground">
-                <p className="font-semibold text-foreground">Consultant</p>
-                <p>{report.audit.user}</p>
-                <p>
-                  {report.audit.date} · {report.audit.time}
-                </p>
-              </div>
-            </div>
 
-            <Separator className="my-6" />
+              <Separator className="my-6" />
 
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary">
-              IVF Clinical Intelligence Report
-            </p>
-            <h2 className="mt-1 text-xl font-semibold">{report.patientName}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Report v{report.version} · Evidence Library {report.audit.evidenceLibraryVersion} ·
-              Application v{report.audit.applicationVersion}
-            </p>
-          </header>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary">
+                IVF Clinical Intelligence Report
+              </p>
+              <h2 className="mt-1 text-xl font-semibold">{report.patientName}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Report v{report.version} · Evidence Library {report.audit.evidenceLibraryVersion} ·
+                Application v{report.audit.applicationVersion}
+              </p>
+            </header>
 
-          <TableOfContents report={report} />
-          <QualityControlCard report={report} />
-          <ReportSections report={report} />
-          <CycleDetailPanel report={report} />
-          <EvidenceTable report={report} />
-          <ExplainablePanel report={report} />
-          <ApplicationStatusPanel report={report} />
-          <AuditPanel report={report} />
-          <DisclaimerPanel report={report} />
-        </article>
-      )}
+            <TabPanel id={["summary", "full"]}>
+              <QualityControlCard report={report} />
+            </TabPanel>
+            <TabPanel id={["sections", "full"]}>
+              <TableOfContents report={report} />
+              <ReportSections report={report} />
+            </TabPanel>
+            <TabPanel id={["cycles", "full"]}>
+              <CycleDetailPanel report={report} />
+              <EvidenceTable report={report} />
+            </TabPanel>
+            <TabPanel id={["audit", "full"]}>
+              <ExplainablePanel report={report} />
+              <ApplicationStatusPanel report={report} />
+              <AuditPanel report={report} />
+            </TabPanel>
+            <DisclaimerPanel report={report} />
+          </article>
+        )}
+      </PageTabs>
     </>
   );
 }
