@@ -74,6 +74,8 @@ export function ProtocolCard({
 
   const { protocol } = plan;
   const rawRecommendation = protocol.recommendation?.primary ?? "gnrh-antagonist";
+  // A leading category is not a recommendation unless the engine says so.
+  const isRecommendation = protocol.recommendation?.status === "available";
 
   const getProtocolLabel = (key: string) => {
     const opt = PROTOCOL_OPTIONS.find((o) => o.value === key);
@@ -129,15 +131,26 @@ export function ProtocolCard({
         <div className="rounded-lg border border-border/50 bg-background/50 p-3 space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-foreground text-[11px] uppercase tracking-wider">
-              Selected Protocol
+              {isRecommendation || override
+                ? "Selected Protocol"
+                : "Leading Category (not a recommendation)"}
             </span>
             <div className="flex items-center gap-1.5">
-              <Badge
-                variant="outline"
-                className="border-accent-evidence/40 text-accent-evidence text-[10px] font-semibold"
-              >
-                ESHRE Validated
-              </Badge>
+              {isRecommendation ? (
+                <Badge
+                  variant="outline"
+                  className="border-accent-evidence/40 text-accent-evidence text-[10px] font-semibold"
+                >
+                  ESHRE Validated
+                </Badge>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] font-semibold"
+                >
+                  No recommendation for this profile
+                </Badge>
+              )}
               <RationalePopover
                 engine="Protocol"
                 title="Protocol Selection Rationale"

@@ -32,6 +32,7 @@ import { algorithmStatusTone, evaluateTreatmentGate } from "@/lib/engine/algorit
 import {
   ClinicalSafetyBanner,
   EvidencePendingGate,
+  NoRecommendationNotice,
 } from "@/components/engine/clinical-safety-banner";
 
 const severityClass: Record<ClinicalConsideration["severity"], string> = {
@@ -133,17 +134,43 @@ export function ProtocolRecommendationCard({ result }: { result: ProtocolRecomme
       .filter((d) => d.available)
       .map((d) => `${d.label}: ${d.detail}`),
   });
+  const protocolName = (id: string) => protocolDatabase.find((p) => p.id === id)?.name ?? id;
+  // The module can be active while no rule covers THIS patient's profile.
+  const noPatientRecommendation = gate.active && r.status !== "available";
   return (
     <Card
       icon={Stethoscope}
       title="Protocol recommendation"
       badge={
-        <Badge variant="outline" className={cn("rounded-full", algorithmStatusTone[gate.status])}>
-          {gate.statusLabel}
+        <Badge
+          variant="outline"
+          className={cn(
+            "rounded-full",
+            noPatientRecommendation
+              ? algorithmStatusTone.EVIDENCE_PENDING
+              : algorithmStatusTone[gate.status],
+          )}
+        >
+          {noPatientRecommendation ? "No recommendation for this profile" : gate.statusLabel}
         </Badge>
       }
     >
-      {gate.active ? (
+      {noPatientRecommendation ? (
+        <NoRecommendationNotice
+          title={
+            r.status === "insufficient-data"
+              ? "Protocol recommendation: data incomplete"
+              : "No protocol recommendation for this patient profile"
+          }
+          message={r.message}
+          options={[...(r.primary ? [r.primary] : []), ...r.alternatives].map(protocolName)}
+          optionsLabel={
+            r.primary
+              ? "Leading category first, then alternatives (for physician review)"
+              : undefined
+          }
+        />
+      ) : gate.active ? (
         <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3">
           <p className="flex items-start gap-2 text-sm font-medium text-emerald-800 dark:text-emerald-300">
             <Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -165,23 +192,17 @@ export function ProtocolRecommendationCard({ result }: { result: ProtocolRecomme
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <Row label="Algorithm status" value={gate.statusLabel} />
         <Row label="Recommendation status" value={recommendationStatusLabel[r.status]} />
-        <Row
-          label="Recommended protocol"
-          value={
-            r.recommended
-              ? (protocolDatabase.find((p) => p.id === r.recommended)?.name ?? r.recommended)
-              : "None"
-          }
-        />
+        {r.recommended || !r.primary ? (
+          <Row
+            label="Recommended protocol"
+            value={r.recommended ? protocolName(r.recommended) : "None"}
+          />
+        ) : (
+          <Row label="Leading category (not a recommendation)" value={protocolName(r.primary)} />
+        )}
         <Row
           label="Alternative protocols"
-          value={
-            r.alternatives.length
-              ? r.alternatives
-                  .map((a) => protocolDatabase.find((p) => p.id === a)?.name ?? a)
-                  .join(", ")
-              : "None"
-          }
+          value={r.alternatives.length ? r.alternatives.map(protocolName).join(", ") : "None"}
         />
         <Row label="Engine version" value={`v${result.version}`} />
         <Row label="Evidence sources required" value={`${gate.requiredEvidence.length}`} />

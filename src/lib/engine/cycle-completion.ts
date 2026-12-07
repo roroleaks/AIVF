@@ -25,7 +25,11 @@ import {
   type MonitoringSeriesPoint,
   type MonitoringVisit,
 } from "./monitoring";
-import { HISTORICAL_VALUE_NOTICE, gatedTreatmentValue } from "./algorithm-status";
+import {
+  HISTORICAL_VALUE_NOTICE,
+  gatedTreatmentValue,
+  isTreatmentAlgorithmActive,
+} from "./algorithm-status";
 
 export const CYCLE_COMPLETION_VERSION = "1.0.0";
 
@@ -304,7 +308,9 @@ export function buildCycleCompletion(
       label: "Protocol (entered)",
       value: gatedTreatmentValue("protocol-recommendation", protocol.recommendation.recommended)
         ? String(protocol.recommendation.recommended)
-        : "Protocol recommendation algorithm: Evidence Pending",
+        : isTreatmentAlgorithmActive("protocol-recommendation")
+          ? "Not selected — no recommendation for this profile (Physician Decision Pending)"
+          : "Protocol recommendation algorithm: Evidence Pending",
       available: false,
     },
     {

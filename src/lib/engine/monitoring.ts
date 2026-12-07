@@ -21,7 +21,7 @@ import { responseCategoryLabel } from "./ovarian-response";
 import type { ProtocolRecommendationResult } from "./protocol-recommendation";
 import type { GonadotropinSelectionResult } from "./gonadotropin-selection";
 import type { StoredConsortDose } from "./consort-store";
-import { gatedTreatmentValue } from "./algorithm-status";
+import { gatedTreatmentValue, isTreatmentAlgorithmActive } from "./algorithm-status";
 
 export const MONITORING_ENGINE_VERSION = "1.0.0";
 
@@ -327,7 +327,9 @@ export function buildMonitoringContext(
       label: "Protocol",
       value: gatedTreatmentValue("protocol-recommendation", protocol.recommendation.recommended)
         ? String(protocol.recommendation.recommended)
-        : "Protocol recommendation algorithm: Evidence Pending",
+        : isTreatmentAlgorithmActive("protocol-recommendation")
+          ? "Not selected — no recommendation for this profile (Physician Decision Pending)"
+          : "Protocol recommendation algorithm: Evidence Pending",
       available: false,
       detail: protocol.recommendation.message,
     },
@@ -336,7 +338,9 @@ export function buildMonitoringContext(
       label: "Gonadotropin",
       value: gatedTreatmentValue("gonadotropin-selection", gonadotropin.selection.recommended)
         ? String(gonadotropin.selection.recommended)
-        : "Gonadotropin selection algorithm: Evidence Pending",
+        : isTreatmentAlgorithmActive("gonadotropin-selection")
+          ? "Not selected — no preferred preparation for this profile (Physician Decision Pending)"
+          : "Gonadotropin selection algorithm: Evidence Pending",
       available: false,
       detail: gonadotropin.selection.message,
     },

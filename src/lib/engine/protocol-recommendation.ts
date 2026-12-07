@@ -417,11 +417,17 @@ function determineProtocolRecommendation(
   }
 
   if (isPoorResponder) {
+    // No transcribed ESHRE 2025 statement selects a protocol for predicted low
+    // responders / POSEIDON groups (the antagonist-over-agonist statement covers
+    // the general IVF/ICSI population only). The protocol-selection review
+    // therefore reports this subgroup as Evidence Pending, and this engine must
+    // not contradict it: GnRH antagonist is surfaced as the leading category
+    // (`primary`) for physician review, never as a recommendation.
     return {
-      status: "available",
+      status: "not-implemented",
       message:
-        "GnRH antagonist protocol recommended for poor ovarian responder / POSEIDON profile.",
-      recommended: "gnrh-antagonist",
+        "No protocol recommendation for this profile: no transcribed guideline statement selects a protocol for predicted low responders / POSEIDON groups. GnRH antagonist is shown as the leading category for physician review only.",
+      recommended: null,
       primary: "gnrh-antagonist",
       alternatives: ["microflare", "modified-natural-cycle"],
       evidenceSource: [
@@ -431,7 +437,7 @@ function determineProtocolRecommendation(
       ],
       explanation: {
         clinicalRationale:
-          "GnRH antagonist protocol is recommended for predicted poor responders, POSEIDON groups, and Bologna criteria (ESHRE 2025 Rec 18, 22; Hum Reprod. 2026;41(4):498-514; doi: 10.1093/humrep/deag018). The antagonist avoids profound pituitary downregulation and heavy suppression of early follicular recruitment, reducing stimulation duration and gonadotropin consumption with equivalent live birth rates. Starting dose is strictly capped at the 300 IU/day hard ceiling per ESHRE 2025 Rec 20 (Strong recommendation, High Quality). Delayed-start ovarian stimulation is probably not recommended (ESHRE 2025 Rec 17), and routine estrogen pre-treatment is not recommended (ESHRE 2025 Rec 6). Microflare (short agonist flare) is an alternative to utilize endogenous flare. In very low reserve, modified natural cycle may be considered per ESHRE 2025 Rec 19 (GPP).",
+          "Leading category, not a recommendation. The transcribed ESHRE 2025 statement recommends the GnRH antagonist protocol over GnRH agonist protocols in the general IVF/ICSI population (comparable efficacy, higher safety). No transcribed statement extends a protocol preference to predicted low responders or POSEIDON groups, so the choice between GnRH antagonist, microflare and modified natural cycle remains a physician decision. Independently of protocol, a daily gonadotropin dose above 300 IU/day is not recommended, delayed-start stimulation is probably not recommended for predicted low responders, and routine estrogen pre-treatment is probably not recommended in antagonist protocols.",
         supportingVariables: [
           `Age: ${age !== null ? `${age} years` : "Not recorded"}`,
           `AMH: ${amh !== null ? `${amh} ng/mL` : "Not recorded"}`,

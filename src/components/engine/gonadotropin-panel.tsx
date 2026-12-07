@@ -36,6 +36,7 @@ import {
   EvidencePendingGate,
   HistoricalBadge,
   HistoricalValueNote,
+  NoRecommendationNotice,
 } from "@/components/engine/clinical-safety-banner";
 
 function Card({
@@ -159,8 +160,18 @@ export function GonadotropinRecommendationCard({
       icon={Pill}
       title="Gonadotropin selection"
       badge={
-        <Badge variant="outline" className={cn("rounded-full", algorithmStatusTone[gate.status])}>
-          {gate.statusLabel}
+        <Badge
+          variant="outline"
+          className={cn(
+            "rounded-full",
+            gate.active && sel.status !== "available"
+              ? algorithmStatusTone.EVIDENCE_PENDING
+              : algorithmStatusTone[gate.status],
+          )}
+        >
+          {gate.active && sel.status !== "available"
+            ? "No recommendation for this profile"
+            : gate.statusLabel}
         </Badge>
       }
     >
@@ -253,6 +264,18 @@ export function GonadotropinRecommendationCard({
             </div>
           )}
         </div>
+      ) : gate.active ? (
+        <NoRecommendationNotice
+          title={
+            sel.status === "insufficient-data"
+              ? "Gonadotropin selection: data incomplete"
+              : "No preferred gonadotropin preparation for this patient profile"
+          }
+          message={sel.message}
+          options={sel.alternatives.map(
+            (id) => gonadotropinDatabase.find((g) => g.id === id)?.name ?? id,
+          )}
+        />
       ) : (
         <EvidencePendingGate
           id="gonadotropin-selection"

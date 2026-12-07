@@ -383,15 +383,16 @@ export function buildGonadotropinSelection(
     const hasAmaOrDOR =
       isAdvancedAge || poseidonGroup === "2a" || poseidonGroup === "2b" || poseidonGroup === "4";
 
+    // ESHRE 2025 Rec 29/30 rate r-hFSH alone and r-hFSH + r-hLH as probably
+    // EQUALLY recommended for low responders and women ≥35: there is no
+    // evidence-based preference to select, so no preparation is "recommended".
     selection = {
-      status: "available",
+      status: "not-implemented",
       message: hasAmaOrDOR
-        ? "Highly purified hMG (hp-hMG) or r-hFSH with r-hLH recommended for advanced reproductive age (≥35 years) and poor ovarian reserve."
-        : "Recombinant FSH (r-hFSH) or hp-hMG recommended for young low responders, capped at 300 IU/day ceiling.",
-      recommended: hasAmaOrDOR ? "hp-hmg" : "recombinant-fsh",
-      alternatives: hasAmaOrDOR
-        ? ["recombinant-fsh", "fsh-lh-combination"]
-        : ["hp-hmg", "fsh-lh-combination"],
+        ? "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders and women ≥35 years (ESHRE 2025 Rec 29, 30, Conditional). Preparation choice is a physician decision."
+        : "No single preparation is preferred: r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders (ESHRE 2025 Rec 29, Conditional). Preparation choice is a physician decision.",
+      recommended: null,
+      alternatives: ["recombinant-fsh", "fsh-lh-combination", "hp-hmg"],
       evidenceSource: gonadotropinEvidenceIds,
       lhStrategy: hasAmaOrDOR
         ? "LH supplementation (via hp-hMG or r-hLH addition) is equally recommended to r-hFSH alone for women of advanced age (≥35 years) and low responders (ESHRE 2025 Rec 29, 30). Compensates for age-related decline in theca-cell LH sensitivity."
@@ -413,8 +414,8 @@ export function buildGonadotropinSelection(
       ],
       explanation: {
         whySelected: hasAmaOrDOR
-          ? "Highly purified hMG (hp-hMG) is recommended as a preferred preparation for women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR). Provides dual FSH and LH/hCG activity in a single preparation. Recombinant FSH with r-hLH or fixed combination (2:1) is an equally recommended alternative (ESHRE 2025 Rec 25, 29, 30)."
-          : "Recombinant FSH (r-hFSH) or hp-hMG are equally recommended for low responders (ESHRE 2025 Rec 25, 29). Recombinant FSH provides consistent batch bioactivity up to the 300 IU/day maximum recommended starting dose (Rec 20).",
+          ? "No preparation is selected. For women of advanced reproductive age (≥35 years) and low ovarian reserve (POSEIDON Groups 2/4, Bologna POR), r-hFSH alone and r-hFSH with r-hLH are probably equally recommended (ESHRE 2025 Rec 29, 30, Conditional); hp-hMG is listed as an option for physician review, not as a preferred preparation."
+          : "No preparation is selected. r-hFSH alone and r-hFSH with r-hLH are probably equally recommended for low responders (ESHRE 2025 Rec 29, Conditional). A daily dose above 300 IU/day is not recommended (Rec 20).",
         supportingCharacteristics: [
           `Expected response: ${expectedResponse}`,
           age !== null ? `Age ${age} years` : null,

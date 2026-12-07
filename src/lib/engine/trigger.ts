@@ -1179,7 +1179,9 @@ export function buildTriggerAssessment(
         ? "Lead follicle has reached 14–16 mm. Standard growth rate is 1.5–2 mm/day; re-evaluate in 24–48 hours."
         : "Follicular cohort under 14 mm. Continue stimulation and re-evaluate in 48–72 hours.",
     explanation:
-      "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
+      safetyStatus === "SAFETY DATA INCOMPLETE"
+        ? "Trigger readiness is tracked from recorded follicle sizes. No trigger agent or dose is produced until current safety data (follicular cohort, estradiol, developing follicles) are recorded."
+        : "Trigger strategy evaluated using ESHRE 2025 and ASRM validated algorithms. The recommended trigger agent and timing are tailored to the patient's individual ovarian response, protocol, and OHSS risk profile.",
     follicularSummary: latest
       ? `Day ${latest.day}: ${latest.follicleCount ?? "—"} follicle(s), largest ${latest.largestFollicle ?? "—"} mm, ≥17 mm: ${latest.follicles17 ?? "—"}.`
       : "No follicular measurement recorded.",
