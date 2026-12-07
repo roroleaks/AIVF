@@ -1022,6 +1022,18 @@ export function buildTriggerAssessment(
       "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)";
   }
 
+  // Never surface a trigger agent or dose beside an incomplete-safety status:
+  // without current cohort, E2 and developing-follicle data the OHSS branch
+  // cannot be evaluated, so any "primary recommendation" would be unfounded.
+  if (safetyStatus === "SAFETY DATA INCOMPLETE") {
+    const missing = !latest
+      ? "no monitoring visit recorded"
+      : safetyDataMissing.map((i) => i.label).join(", ");
+    triggerTypeStatus = `Trigger agent: Not produced — required safety data incomplete (${missing}).`;
+    triggerDoseStatus =
+      "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.";
+  }
+
   const options: TriggerOptionAssessment[] = triggerRules.map((rule) => {
     const active = rule.activationStatus === "ACTIVE";
     let applicability: TriggerApplicability = "MATCH";

@@ -105,6 +105,12 @@ export function CaseHeader({
           className:
             "bg-safety-warning-bg text-safety-warning border-safety-warning/40 font-semibold",
         };
+      case "not-assessable":
+        return {
+          label: "OHSS: Not assessable",
+          icon: "○",
+          className: "bg-muted text-muted-foreground border-border font-medium",
+        };
       case "low":
       default:
         return {

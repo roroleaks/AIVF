@@ -3271,6 +3271,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -4238,9 +4239,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Administer 35 to 37 hours (standard 36h) prior to planned oocyte retrieval (OPU).",
-      "triggerTypeStatus": "Primary Recommendation: Recombinant hCG Trigger (Standard Maturation & Fresh Transfer Protocol)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -11531,6 +11532,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -12506,9 +12508,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin 0.2 mg s.c. PLUS low-dose hCG 1,000–1,500 IU s.c. simultaneously",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Continue stimulation (lead follicle < 14 mm). Re-evaluate in 48–72 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Dual Trigger (GnRH Agonist + Low-Dose hCG to enhance MII maturation)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -19838,6 +19840,7 @@
       },
       "ohss": {
         "level": "high",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -20850,9 +20853,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin acetate 0.2 mg s.c. (or Leuprolide acetate 1.0–2.0 mg s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Approaching readiness (lead follicle 14–16 mm). Schedule ultrasound & E2 repeat in 24–48 hours.",
-      "triggerTypeStatus": "Primary Recommendation: GnRH Agonist Trigger (OHSS Prevention & Elective Freeze-All Strategy)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -28106,6 +28109,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": true,
         "historical": [
           {
             "id": "previous-ohss",
@@ -29081,9 +29085,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Triptorelin 0.2 mg s.c. PLUS low-dose hCG 1,000–1,500 IU s.c. simultaneously",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Approaching readiness (lead follicle 14–16 mm). Schedule ultrasound & E2 repeat in 24–48 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Dual Trigger (GnRH Agonist + Low-Dose hCG to enhance MII maturation)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (Current follicular cohort).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -36229,6 +36233,7 @@
       },
       "ohss": {
         "level": "low",
+        "assessable": false,
         "historical": [
           {
             "id": "previous-ohss",
@@ -36311,8 +36316,8 @@
           }
         ],
         "documentedMarkers": [],
-        "status": "Low OHSS Risk — Standard Stimulation Profile",
-        "statusDetail": "Ovarian response and hormone levels within safe physiological boundaries (Peak E2 < 2,500 pg/mL and < 14 follicles ≥ 10 mm). Low hyperstimulation risk.",
+        "status": "OHSS Risk Not Assessable — Current Monitoring Data Missing",
+        "statusDetail": "No monitoring visit has been recorded for this cycle. OHSS risk cannot be stratified until estradiol and the follicle count (≥ 10 mm) are entered; the absence of data is not evidence of low risk.",
         "requiredEvidence": [
           "ASRM 2016 OHSS prevention — the oestradiol and follicle-count risk thresholds table.",
           "ASRM / ESHRE OHSS severity classification table (mild / moderate / severe criteria).",
@@ -36333,7 +36338,7 @@
         "monitoring": "No monitoring visit recorded.",
         "follicular": "No ultrasound recorded.",
         "hormone": "No hormone value recorded.",
-        "safety": "No monitoring visit recorded. Low OHSS Risk — Standard Stimulation Profile. Assessment pending — no monitoring data recorded.",
+        "safety": "No monitoring visit recorded. OHSS Risk Not Assessable — Current Monitoring Data Missing. Assessment pending — no monitoring data recorded.",
         "outstanding": [
           "Trigger data surface: Largest follicle",
           "Trigger data surface: Follicles ≥ 14 mm",
@@ -36856,7 +36861,7 @@
         {
           "id": "ohss-panel",
           "label": "OHSS panel status",
-          "value": "Low OHSS Risk — Standard Stimulation Profile",
+          "value": "OHSS Risk Not Assessable — Current Monitoring Data Missing",
           "present": true,
           "detail": "Imported from the Cycle Completion & Safety Engine. No OHSS grade, threshold or treatment is produced here."
         }
@@ -37252,9 +37257,9 @@
           "detail": "No value recorded for this cycle."
         }
       ],
-      "triggerDoseStatus": "Dose: Choriogonadotropin alfa 250 µg s.c. (or urinary hCG 5,000–10,000 IU s.c.)",
+      "triggerDoseStatus": "Dose: Not calculated — a trigger agent and dose are only shown once current safety data are recorded.",
       "triggerTimingStatus": "Trigger Timing: Continue stimulation (lead follicle < 14 mm). Re-evaluate in 48–72 hours.",
-      "triggerTypeStatus": "Primary Recommendation: Recombinant hCG Trigger (Standard Maturation & Fresh Transfer Protocol)",
+      "triggerTypeStatus": "Trigger agent: Not produced — required safety data incomplete (no monitoring visit recorded).",
       "evidenceLimitations": [
         "Clinical decision support only: does not substitute for real-time ultrasound verification.",
         "Dosing for urinary preparations should be adjusted based on manufacturer batch potency."
@@ -38683,7 +38688,7 @@
             },
             {
               "label": "OHSS assessment",
-              "value": "Low OHSS Risk — Standard Stimulation Profile — Evidence Algorithm Pending",
+              "value": "OHSS Risk Not Assessable — Current Monitoring Data Missing — Evidence Algorithm Pending",
               "present": true
             },
             {
@@ -38716,7 +38721,7 @@
             {
               "title": "Safety summary",
               "items": [
-                "No monitoring visit recorded. Low OHSS Risk — Standard Stimulation Profile. Assessment pending — no monitoring data recorded."
+                "No monitoring visit recorded. OHSS Risk Not Assessable — Current Monitoring Data Missing. Assessment pending — no monitoring data recorded."
               ]
             },
             {

@@ -137,6 +137,7 @@ export function useCase(caseId: string | undefined): {
     if (ohssRaw.includes("critical")) ohssRisk = "critical";
     else if (ohssRaw.includes("high") || ohssRaw.includes("severe")) ohssRisk = "high";
     else if (ohssRaw.includes("mod")) ohssRisk = "moderate";
+    else if (cycleCompletion.ohss.assessable === false) ohssRisk = "not-assessable";
     else ohssRisk = "low";
 
     // Auto-derived case lifecycle status

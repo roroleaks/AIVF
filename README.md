@@ -38,7 +38,7 @@ The system standardizes every phase of controlled ovarian stimulation (COS) by i
 3. **POSEIDON Stratification (Groups 1–4, subgroups 1a/1b/2a/2b)** and the **ESHRE Bologna Criteria** for Poor Ovarian Response (POR).
 4. **Longitudinal Folliculometry & Hormone Kinetic Monitoring** with automated Day 5/6 mid-cycle dose adjustment rules.
 5. **Pre-Ovulatory Maturation & OHSS Safety Engine** governing dual trigger selection, GnRH agonist trigger, freeze-all segmentation, and fresh transfer eligibility.
-6. **Unified 16-Section Clinical Intelligence Dossier** with automated multi-variable conflict checking and instant export to EHR-ready PDF, Markdown, JSON, CSV, and TXT formats.
+6. **Unified 19-Section Clinical Intelligence Dossier** with automated multi-variable conflict checking and instant export to EHR-ready PDF, Markdown, JSON, CSV, and TXT formats.
 
 > [!IMPORTANT]
 > **Deterministic & Auditable**: AIVF CDSS contains **zero black-box heuristic guesswork**. Every calculation is executed through transparent, published, peer-reviewed clinical algorithms and verified by our Section 9 Safety Firewalls.
@@ -89,7 +89,7 @@ flowchart LR
 | **5** | **Monitoring & Dose Adjustment** | [`/monitoring`](src/routes/_shell.monitoring.tsx)                                                                                                                 | **Longitudinal Kinetics & Titration**: Day 5/6 follicular cohort growth velocity ($<10$, $10-13$, $14-16$, $\ge 17$ mm), Estradiol trajectory, Progesterone elevation tracking, and Step-Up / Step-Down / Coasting rules.                                                                                                  |
 | **6** | **Trigger Decision & Safety**    | [`/trigger`](src/routes/_shell.trigger.tsx)                                                                                                                       | **Pre-Ovulatory Maturation & Trigger Engine**: Verifies criteria ($\ge 3$ follicles $\ge 17$ mm), evaluates OHSS risk, and selects trigger agent (hCG, GnRH Agonist, or Dual Trigger).                                                                                                                                     |
 | **7** | **Cycle Completion & Safety**    | [`/cycle-completion`](src/routes/_shell.cycle-completion.tsx)                                                                                                     | **Safety Audit & Segmentation Engine**: Comprehensive OHSS scoring (Mild, Moderate, Severe, Critical), Freeze-All cycle segmentation gating, and Fresh Embryo Transfer safety clearance.                                                                                                                                   |
-| **8** | **Clinical Intelligence Report** | [`/reports`](src/routes/_shell.reports.tsx)                                                                                                                       | **Master Clinical Dossier**: Synthesizes 16 structured clinical sections, executes multivariable conflict audits, logs missing variables, and produces instant EHR exports.                                                                                                                                                |
+| **8** | **Clinical Intelligence Report** | [`/reports`](src/routes/_shell.reports.tsx)                                                                                                                       | **Master Clinical Dossier**: Synthesizes 19 structured clinical sections, executes multivariable conflict audits, logs missing variables, and produces instant EHR exports.                                                                                                                                                |
 
 ---
 
@@ -127,7 +127,7 @@ AIVF CDSS is architected around a strict unidirectional clinical data pipe with 
 ┌───────────────────────────────────▼────────────────────────────────────┐
 │                       EVIDENCE & REPORTING LAYER                       │
 │  Verbatim ESHRE 2025 Repository │ PubMed & DOI Cross-Walk Index         │
-│  16-Section Intelligence Report │ EHR Export (PDF, MD, JSON, CSV, TXT) │
+│  19-Section Intelligence Report │ EHR Export (PDF, MD, JSON, CSV, TXT) │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -193,26 +193,29 @@ $$\text{Total Score} = \text{Score}_{\text{FSH}} + \text{Score}_{\text{BMI}} + \
 
 ---
 
-## 📊 The 16 Sections of the Clinical Intelligence Dossier
+## 📊 The 19 Sections of the Clinical Intelligence Dossier
 
-The Master Intelligence Dossier compiles a comprehensive, print-ready record for the patient's medical file:
+The Master Intelligence Dossier compiles a comprehensive, print-ready record for the patient's medical file. The report engine ([`intelligence-report.ts`](src/lib/report/intelligence-report.ts)) generates sections 1–16; the report view appends sections 17–19.
 
-1. **Patient Summary & Anthropometrics**: Age, BMI classification, gravidity, parity, baseline vitals.
-2. **Infertility History & Etiology**: Primary/secondary classification, duration, previous treatments.
-3. **Ovarian Reserve Biomarkers**: AMH, basal FSH, LH, E2, TSH, prolactin with reference interpretations.
-4. **Folliculometry & Baseline Ultrasound**: Left/right ovary AFC, resting cohort distribution, antral metrics.
-5. **Previous ART Cycle Analysis**: Prior protocols, total gonadotropin exposure, oocyte yield, fertilisation rate.
-6. **Reserve Categorization & Phenotype**: Multidimensional phenotype categorization and hyper/hypo-response risk.
-7. **POSEIDON Classification**: Groups 1a, 1b, 2a, 2b, 3, or 4 with specific expected prognosis.
-8. **Bologna POR Criteria**: Verification of consensus criteria for Poor Ovarian Response.
-9. **Predicted Ovarian Response**: Estimated mature oocyte yield, optimal range ($10–15$), hypo/hyper risk.
-10. **Stimulation Protocol Selection**: Antagonist vs Agonist selection with ESHRE 2025 rationale.
-11. **Gonadotropin Selection & Adjuvants**: rFSH vs hp-hMG vs rLH decision matrix with LH-deficit evaluation.
-12. **CONSORT Starting Dose Nomogram**: Exact points breakdown and 37.5 IU increment dose calculation.
-13. **Starting Dose Determination**: Final evidence-gated starting dose with 300 IU/day poor responder ceiling.
-14. **Follicular Kinetics & Longitudinal Monitoring**: Visit-by-visit follicle progression and hormone dynamics.
-15. **Cycle Completion & OHSS Safety Audit**: Pre-ovulatory trigger choice, OHSS risk tier, and freeze-all segmentation.
-16. **Data Completeness & Evidence Register**: Missing variable audit, conflict logs, and Vancouver-style references.
+1. **Patient Information**: Demographics, anthropometrics, relevant medical and surgical history.
+2. **Medical, Surgical & Medication History**: Documented history restated exactly as entered.
+3. **Endocrine Profile & Ultrasound Findings**: Endocrine results and detailed ultrasound findings, no thresholds applied.
+4. **Baseline Reproductive Assessment**: Ovarian reserve summary (AMH, AFC, basal FSH) and missing baseline variables.
+5. **Patient Phenotype**: POSEIDON / Bologna phenotype summary, completed assessments and missing information.
+6. **Previous Cycle Records**: Per-cycle protocol, gonadotropin exposure, oocyte, MII, fertilisation and blastocyst yields.
+7. **Previous Cycle Comparison**: Cross-cycle comparison of response and outcomes.
+8. **Expected vs Observed Response**: Predicted versus recorded ovarian response.
+9. **Protocol Selection & Ovarian Stimulation Plan**: Protocol evidence review with evidence state per option (no ranking).
+10. **Gonadotropin Evidence Review**: rFSH / hp-hMG / rLH options, safety information and evidence limitations.
+11. **CONSORT Starting Dose**: Variables used, points breakdown and 37.5 IU increment dose calculation.
+12. **Starting Gonadotropin Dose**: Evidence-gated starting dose with the 300 IU/day hard ceiling.
+13. **Monitoring Summary**: Visit-by-visit follicle progression and hormone dynamics.
+14. **Cycle Completion & Safety**: Trigger, OHSS risk and freeze-all status.
+15. **Data Completeness & Missing-Data Register**: Missing-variable audit and conflict log.
+16. **Evidence Summary**: Evidence library entries and Vancouver-style references.
+17. **Clinical Explanation**: Explainable decision-support narrative.
+18. **Application Status**: Activation state of each engine (active vs evidence pending).
+19. **Audit Trail**: Engine versions, evidence library version, user and calculation timestamp.
 
 ---
 
@@ -250,7 +253,7 @@ ai-ivf-cdss/
 │   │   ├── section-card.tsx              # Card containers with clinical styling
 │   │   ├── assessment/                   # 8 intake wizard step components
 │   │   ├── engine/                       # Clinical engine interactive UI panels
-│   │   ├── report/                       # 16-section intelligence report & export views
+│   │   ├── report/                       # 19-section intelligence report & export views
 │   │   └── ui/                           # Radix UI design system primitives
 │   ├── data/
 │   │   └── evidence-repository.ts        # Official ESHRE 2025 guideline records with PMIDs/DOIs
@@ -277,7 +280,7 @@ ai-ivf-cdss/
 │   │   │   └── cycle-completion.ts       # Retrospective safety audit & freeze-all gateway
 │   │   ├── evidence/                     # Evidence database, master pack, and topic links
 │   │   └── report/
-│   │       └── intelligence-report.ts    # 16-section unified clinical dossier generator
+│   │       └── intelligence-report.ts    # Clinical dossier generator (sections 1–16)
 │   └── routes/                           # 25 TanStack File-Based Routes
 │       ├── __root.tsx                    # HTML document root with router context
 │       ├── index.tsx                     # Landing page & 8-stage pipeline showcase
@@ -361,6 +364,8 @@ ai-ivf-cdss/
 ## 🧪 Automated Clinical Test Suites
 
 The repository contains automated CLI test suites to verify algorithmic determinism, negative boundary defense, and safety firewalls:
+
+`tsx` is a dev dependency, so these commands work straight after `npm ci`.
 
 ### 1. E2E Negative Boundary & Safety Firewall Audit (37 Assertions)
 

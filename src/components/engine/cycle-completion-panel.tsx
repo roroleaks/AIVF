@@ -346,7 +346,9 @@ export function OhssPanelCard({ result }: { result: CycleCompletionResult }) {
               ? "border-orange-500/40 bg-orange-500/10"
               : o.level === "moderate"
                 ? "border-amber-500/40 bg-amber-500/10"
-                : "border-emerald-500/40 bg-emerald-500/10",
+                : o.assessable === false
+                  ? "border-border bg-muted/40"
+                  : "border-emerald-500/40 bg-emerald-500/10",
         )}
       >
         <p
@@ -358,7 +360,9 @@ export function OhssPanelCard({ result }: { result: CycleCompletionResult }) {
                 ? "text-orange-700 dark:text-orange-300"
                 : o.level === "moderate"
                   ? "text-amber-700 dark:text-amber-300"
-                  : "text-emerald-700 dark:text-emerald-300",
+                  : o.assessable === false
+                    ? "text-muted-foreground"
+                    : "text-emerald-700 dark:text-emerald-300",
           )}
         >
           {o.status}
